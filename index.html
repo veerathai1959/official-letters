@@ -1,0 +1,731 @@
+<html lang="th" style="--hh: 179px;"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="utf-8">
+<title>ระบบผู้ช่วยงานสารบรรณอัจฉริยะ | AI Government Document Assist</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; manifest-src blob: data:; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1c1612" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ผู้ช่วยสารบรรณ"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ผู้ช่วยสารบรรณ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;family=Sarabun:wght@400;600&amp;display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d2129;--tx:#e8eaf0;--mut:#9aa3b2;--bd:#353b47;--ac:#7aa7ff;--acx:#0d1220;--warn:#f5a25d}}
+*{box-sizing:border-box}
+body{-webkit-text-size-adjust:100%;margin:0;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--bg);color:var(--tx);font:16px/1.6 "Sarabun","Thonburi","Noto Sans Thai",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:6px 0 10px}
+nav{display:flex;gap:6px;margin-bottom:10px}nav button{flex:1;white-space:nowrap}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px}
+button.pri,nav button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{font-size:16px;width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1}
+.mut{color:var(--mut);font-size:14px}.warn{color:var(--warn);font-size:14px}
+.rule{border-top:1px solid var(--bd);padding:8px 0;display:flex;gap:8px;align-items:flex-start}
+.rule input[type=checkbox]{width:auto;margin-top:6px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:0 8px;color:var(--mut)}
+.hide{display:none}
+details{margin:6px 0}
+.df-del{background:rgba(180,35,24,.15);text-decoration:line-through;padding:2px 6px;margin-top:2px;border-radius:4px}.df-add{background:rgba(18,128,60,.15);padding:2px 6px;margin-top:2px;border-radius:4px}.li-e{color:#d92d20}.li-w{color:var(--warn)}
+#sheet{display:none}
+@page{size:A4;margin:1.5cm 2cm 2cm 3cm}
+@media print{body{background:#fff}main{display:none}#sheet{display:block;background:#fff;color:#000}}summary{cursor:pointer;font-weight:600}details ol,details ul{padding-left:22px;margin:6px 0}
+</style>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#161b2e;--mut:#6b7285;--bd:#e3e7f0;--ac:#3a4bd0;--acx:#fff;--ac2:#eef0ff;--ok:#12805c;--bad:#d92d20;--warn:#b54708;--r:14px;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--tx:#e9ebf5;--mut:#9aa1b7;--bd:#2a3047;--ac:#8b93ff;--acx:#0f1220;--ac2:#23294a;--ok:#4ade9b;--bad:#f97066;--warn:#f5a25d;--sh:none}}
+body{font-family:"IBM Plex Sans Thai","Sarabun","Thonburi",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:1200px;padding:0 14px 48px}
+header.top{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:12px 14px 10px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px}.brand h1{font-size:18px;font-weight:600;margin:0;line-height:1.3}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--ac),#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;flex:none}
+.sub{font-size:13px;color:var(--mut)}
+.logo{background:#fff;border:1px solid var(--bd);padding:5px}.logo img{width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;right:14px;top:14px;font-size:13px;font-weight:500;padding:3px 12px;border-radius:99px;background:var(--bd);color:var(--mut);transition:.2s}
+.badge.ok{background:rgba(18,128,92,.14);color:var(--ok)}.badge.bad{background:rgba(217,45,32,.13);color:var(--bad)}.badge.warn{background:rgba(181,71,8,.13);color:var(--warn)}
+nav{margin:10px 0 0;background:var(--card);border:1px solid var(--bd);padding:4px;border-radius:12px;gap:4px}
+nav button{border:0;background:transparent;border-radius:9px;color:var(--mut);font-weight:500;padding:8px 10px}
+nav button.on{background:var(--ac);color:var(--acx)}
+.card{border-radius:var(--r);border:1px solid var(--bd);box-shadow:var(--sh);padding:16px}
+h2{font-size:15px;font-weight:600;margin:0 0 6px}
+label{font-weight:500;margin-top:10px}
+input,select,textarea{border-radius:10px;border:1px solid var(--bd);transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+button{border-radius:10px;font-weight:500;transition:.15s}
+button:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac)}button.pri:hover:not(:disabled){color:var(--acx);filter:brightness(1.08)}
+button.lock{opacity:.65}button.lock::before{content:"🔒 "}button.pri.lock{background:#98a2b3;border-color:#98a2b3}
+#out{font-family:"Sarabun","TH SarabunPSK",serif;font-size:17px;line-height:1.75;min-height:300px}
+.prev{padding:12px}.prev-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pw{background:#fff;border:1px solid var(--bd);border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 4px #f1f3f9}
+.paper{width:21cm;min-height:29.7cm;padding:1.5cm 2cm 2cm 3cm;background:#fff;color:#000;transform-origin:top left;box-sizing:border-box}
+.paper .empty{color:#98a2b3;text-align:center;padding-top:9cm;font:14pt "IBM Plex Sans Thai",sans-serif}
+mark.ph{background:#fff3bf;outline:1px solid #f0c000;border-radius:3px;padding:0 2px;color:#000}
+@media(min-width:980px){#t-draft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}#t-draft>.card{grid-column:1;margin:0}#t-draft>#prevc{grid-column:2;grid-row:1/span 8;position:sticky;top:var(--hh,150px)}#t-rules,#t-set{max-width:780px;margin:0 auto}}
+@media(max-width:640px){.sub{display:none}.badge{position:static;display:inline-block;margin-top:6px}}
+.hr{position:absolute;right:14px;top:12px;display:flex;gap:8px;align-items:center}.badge{position:static}button.sm{padding:3px 12px;font-size:13px;border-radius:99px}
+:root[data-theme=dark]{--bg:#0d1020;--card:#171b2e;--tx:#e9ebf5;--mut:#9aa1b7;--bd:#2a3047;--ac:#8b93ff;--acx:#0d1020;--ac2:#23294a;--ok:#4ade9b;--bad:#f97066;--warn:#f5a25d;--sh:none}
+:root[data-theme=light]{--bg:#f3f5fb;--card:#fff;--tx:#161b2e;--mut:#6b7285;--bd:#e3e7f0;--ac:#3a4bd0;--acx:#fff;--ac2:#eceeff;--ok:#12805c;--bad:#d92d20;--warn:#b54708;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
+.paper .stamp{border:1px dashed #98a2b3}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:4px 12px;font-size:14px;border-radius:99px;background:var(--ac2);border-color:var(--bd)}
+input,select,textarea{scroll-margin-top:150px}
+#prevc.full{position:fixed!important;inset:0;z-index:30;margin:0!important;border-radius:0;overflow:auto;background:var(--card);top:0!important}
+#prevc.full .pw{max-width:860px;margin:0 auto}
+header.mini .brand{display:none}header.mini .hr{position:static;margin:0 0 8px}
+@media(max-width:640px){.hr{position:static;margin-top:6px}}
+:root,:root[data-theme=light]{--bg:#f7f1e6;--card:#fffdf8;--tx:#2e2118;--mut:#7a6a5a;--bd:#e4d6c3;--ac:#7a4a21;--acx:#fffaf2;--ac2:#f1e3cd;--ok:#2f7a4b;--bad:#b3261e;--warn:#9a5b00;--sh:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1612;--card:#272019;--tx:#f1e7d8;--mut:#b9a893;--bd:#3c3126;--ac:#d9a066;--acx:#2a1d12;--ac2:#3a2c1e;--ok:#7fd49b;--bad:#ff8a80;--warn:#f2b866;--sh:none}}
+:root[data-theme=dark]{--bg:#1c1612;--card:#272019;--tx:#f1e7d8;--mut:#b9a893;--bd:#3c3126;--ac:#d9a066;--acx:#2a1d12;--ac2:#3a2c1e;--ok:#7fd49b;--bad:#ff8a80;--warn:#f2b866;--sh:none}
+body{font-family:"IBM Plex Sans Thai","Sarabun","Noto Sans Thai","Thonburi","Tahoma",system-ui,sans-serif}
+.pw{box-shadow:inset 0 0 0 4px var(--ac2)}.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px}.ck input{width:auto;margin-top:6px}
+</style>
+<style id="sheetcss">.sp{font-family:'TH SarabunPSK','TH Sarabun New','Sarabun',serif;font-size:16pt;line-height:1.0;color:#000;background:#fff}.sp p{margin:6pt 0 0;padding:0}.sp p.b0{margin:0}.sp table{width:16cm;border-collapse:collapse}.sp td{vertical-align:top;padding:0}.sp .ind{text-indent:2.5cm}.sp .c{text-align:center}</style></head>
+<body>
+<main>
+<header class="top"><div class="brand"><div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAAAAADmVT4XAAAMlklEQVR42u1be3iT1Rl/z+X7ki9pkyahF7/QlNsARZzWoXPKAyoq4B0FnAIq+nh3PgrqJrvgjYlUmdvc6OZdcOIF4YGJohNFNy8DhsqjAmLlMug1bZq0TfKdc979kV5ILWmTJvWPcdonfzTN+f3Oezu/834nBOH7HRSOEDhC4AiBIwS+58FzOjsiEkJS/gvJQSlGSGCiYgAAkpKBJKCQASigAJKB9XXQGO4GRQfMBagYYA0rBCSSBZ9csyfKiqbe6UvBILsWUBR2L3+vhh5333DB1/3qa4dOQITGriw7PIOsEpBMPvp4oxETGHjLv6hCN6QCIFrdhFUaGQgCku2/5W1fvO3EERsapph/8YECQAKo16+4QLLc1wHBtk59vzhY9sT6yink/WcKlUpkIkiyYSAKkeAbL6ozQre/fSmDhUOkVwB2FAN24PA4NHv4b83CuGvlfXkWayh6xtnMEBCBECBE6oC5JiD5O3No+OQ3zpRC2/qT209Y7QtriVIIQOSxoFJVyywMgR+WDs6b24bCwn8PK8q/LFZ1oqvMb5qmaZqDB/0H5eE+SbMU/1/OEeFbn7Qr4FtmRgzvuil5G8obEsnHQ2cdn6ISZWP9Eg+OK3Ldj1IJ3DysMOA3A+7jv4pf7CwzTdN/lH/H4Q2A2SCgZOsUr3cJCiVwy/DCgN9vHhXwDfsArzUCfjNgPIECc0lAWXijq6ACBVq4ZVhhwO/3m6ZZWly8Guc7SocaN6fCzwYBC5e6CxahhQK3jCgK+BPDLDU9f8aHXI5z26RK8Wm2sP8J+Mb82A33Sib55plhu2yXBIBMWxv7pafpb66Ukd7vvUDRb86rml2pqORbZoQNeejcNHhVhU6Q5FIRIcYu3XDhCh0U2zIjYpdJ7xFes2mc4DkVpYre9+YplTZUbOvMsF1gkjJjdQ+Mk71Inn5aQLKXri5d+wOFbOv0busH1Oqu/JPqbYX9I6DojrMjr06UwP4zI2R0w+dNp63SetHE/dSEiLHb9j01URC2bUZzJ34i6JBFRjxtU73h9y8GFFv85vyrBLDPL+tcPyIgAiCN5z1bJHufvj8ukGzj5MkvaYpvvzRoyPaVJ3Z+Ahh98azD6rDsEEAIngYbSyztq2l1DpkwPcEEA0KDv58r+uJf3h8H3PntuyVxfef0Oken/wGAACCvu7tv+BkTUKD4iqefODmu755e7bRIArhj6LWzft0X+2fuAkUBvi6/fFlc3zPt23zRzTVa8PSVeq8J2B8CSL6JGFe1faDzAxft9raSQ+ZBAN48ep1P9TG/eGbhf28lBetdB9RfUjXpo87YTwzWVri8z/gZ1QHFli1iWnDJ0dg4ffuNu6M0yYrU4suHyz7PSzPx/44Hi7WD183ByBWbHv5ilx2hy/5IIPbXk/oYgBlXwoqQ9d/LF0Pblesr//u6R0BXvCHQxiXnir7jZxIDBOqNkXOugdi1r/3BWFookrYArfaea0Q6k2aQBUhCDUOowuufXDh1ii1Z8PDaqx9P3ZLJVim2tDuW3vqLiU02lVwAJi/nJB38zNIQEbTfLL2sYmpNQVIN4k0nPqmrtPAzC0Ki1JL7Jq247UOPdSgtFil7Pl+lOWOmLpgY+uSP9xSLrugDpLG8dcekkYCZE1D0/c0XaR/PdatDFRCV8pXxaeNnqIgqfmsOfsnSOtIy8dqybLxIGz9DAnk3Rx577qwa/ZA/scbFF4sMQjqTLFDklpLKBeFXL32ryOoqAHffIDJMqfS7AYg4rdg5T822D/H7TdPv9w9x3IBCZXK0TZ+04Kvj0+hRrSWPB5/yVJZIBAStYfJjihIYCAsI3OK4H/GTQYOHGOdFFtoCftMMFExoTNEESTkgbfwdg66Iz92Oj9jLhuadVF1pNweX+o7dmyl+ugQkHhg6Xs2lp+zDn9tLh3pGbFvtMktKP03ZBMkiAYnB8lHR+fYR7lP34OKCwuHF3rUfD/a8nTl+egSkap1U3PCIbYg/4DlhM75xvGEGXI98sjFj+6dJQEk5w1H1ghHw+83AoMCz2Hzv6AKjPN6P9SOmsRegYjdVftx8sRsREJhsnflQQe2m8IVe0Z8jdhoEJFuw6M2iSTamEuKPBkeuL+p3k5WnUYAeXbR81GkaU4m9RzFmOpUCRgaGgOBPz1t69mnxjj4M8tAPn3ciHygLCL5m7t3Xja/vPAfycNkLBar/ve4+xoDg70y+8vGztxVY7QanMefaMenLj0wJSLZ1wumvTXtnkJVQv4Ra8Mqp2cDvmwsk+/LcE1+++u327Z8gqOhzp4qsPPSkfcLfd75v3d0vF1nYLgJpqOL87OD3xQLIGi6yPqpYdpTV0QThdb+5Jkv4fYgBhMgFn21ddU+J1dkBrr3h0az4v08EUNDp67f+65Zi0cFHr7vkaSAkSwR6NSTRYPiar35W1PkcgDdMWEYgW/i9WQBJcG3ZxI8mlojEAQSBNx+91qey98CV9taNW3rVJTcPnRDkkGhBstbiFdnE790FY12ep4KPzd7lFgQAadxYMTRrAdgHVSyFnOUc6Zi0ZsygUr/f9JveDWhhNkfKGEAggMFzd/pqRp/5YowCkNCfZons3vpIRQCRLrAeht0XVHsaC5x1DHjtA3eIbF/8SSVB8S7D+QLiF8e4h5UUD/YHjDv6Jf/SFKUCxU3OMn/xRsTd4x2BUrPMO0tINWAELGyc4Qz4BxcF3kMM3eJy+4v8tf3R3+k9vkfJvzp/vU+AssUuewFcf3jlDJ38rFBl/+pZz0EoGay6K+iyCAAy0XL9nV4G35IyJDAgBFCx5vufsmmyPRX1qrsWxzUCucDviYBk8M4vt3uUIondh1oFq0chVbm5+sd7aMbvXbySeEUXwehjoxXN1c3D70yL9NkznnPYBWftTXjeMO8ckbt7j91dINnLc7xcEBUmeQQIAgufvJZSkjMC/Du9+FfsmkWQL4hWEkAgwvE7TeUOvzsBpLG9ugQWvPHn8M2aAgEsuGh0drff1DGAUFvDEIDug+YDOgINn3SjzOnF1+4WgF2N+RKkbeT1n+02FCG40CbJgBL4NE6ANc3/eqXHLoE3nj8xpw74jgsofKgrrf660Kt+TQJI+zzI8aDdYrD2Uzuvm+n766C4AmDNU8sVG0gCCv910NFwxrgKlwRCGOU3Qa6/ApIcA4Ss05rHXPJrnRCiYlbT7JNybYBkAoruf4/6rq9oyxetUbt/VPm1SGAgCSCsOuCd90yNs54ff9bEMa6+C8uO344LHElvARA47BVznhSCLSvI7Ru28ej02eMZgFIpOmDY/kOAEEKg98OiQtYbAcVWf3LPt2vc59xRDiAJobSHhSZAKUk6n8aibdG21rbW1tbWaDQet4SUChE4ZVzX7XZngbeoxN3rbogYO6585AM/XnBeN7bYDnvonqjaws3NTcGm5vpQJBIJt8biQkjVcYcHEUEpBFSogDA7Y4ZvxAUzbSSlBRR72HXMA7fd605oHwQExKTFqpZIU0NjbV2wsb4xEm6NS6kIoTTh33aJDUAoY1zXdK5rmq5rXIWqYoAN1avU1T2cavghKbDz72c8/9xPQVAUQGgnLLaG6hvrquuqg8Gmlta4UACUUEKAEqYkSkEp47rNnufML3Dn5bk9+U673Wk4nRwAg/u/2bl9L4iYsM84s6co6Lr7gXRuE/zqhE6SIhQKVlfXVNcGQ+GwZQkkNBHJiACUMt1pd+S53AUer7fA5co3DCN5ebG9u77YVXWwPhxDm8077JQpP06ZBUjIQ9un3UWBRxtrDu7ff7C6tiHcFhUKCKOcMebQmE23Gy6XO9/jdrtd+fkuw651D3SQoAPE92zftqOquikqqJbnLx0+ZszRZtcXL3q0AELbTS+fuuSLnXv21IYjcWQ2u9Ow2+xOp8NwOJz5Llee0+m023T2HUgEAkASL4AE6j58b/O+xjZJbO6SoaNGjgwUMwCQkhDSVdcJ62YBpKF/WOVh2wk/0g2bTdd0brNx1kMZQEyC7K5nyEfPbDqouHIM/8GYsaMDRuc7jPUiSpF8XjWV94gHCJ2IqeuNohUPUkOXrimnjzE5QCwupJJCWJYVj1uxaMyyLGEJSxLvbGd7leedYnTsWFAIXc+i2ytoepV9byS/zSKRTf+0FFBAUFIIYVlSCCGkBACgNqevuHRcpze6CpHCfotvBHx9086a5paWuEIAJJRQyrnONZvd4cx3+zxeT6HP4+Xpt+vTGbGWlkhb3FIIlFDOdZuha7pmSzp8AssRAVRwODt2hG/yLpILC2DH1twZTKmilxz51u0RAkcIHCHwf0/gf0vw2XpeQbTeAAAAAElFTkSuQmCC" alt=""></div><div><h1>ระบบผู้ช่วยงานสารบรรณอัจฉริยะ</h1><div class="sub">AI Government Document Assist · เครื่องมือสนับสนุนการร่าง ตรวจทาน และจัดทำเอกสารราชการ (ร่างจาก AI ต้องให้เจ้าหน้าที่ตรวจสอบก่อนใช้)</div></div></div><div class="hr"><div class="badge" id="badge">ยังไม่มีร่าง</div><button id="instb" class="sm hide">ติดตั้งแอป</button><button id="themeb" class="sm" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">◐ อัตโนมัติ</button></div>
+<nav id="nav" role="tablist"><button role="tab" aria-selected="false" class="">ร่างหนังสือ</button><button role="tab" aria-selected="true" class="on">แนวปฏิบัติ</button><button role="tab" aria-selected="false">ตั้งค่า</button></nav></header>
+
+<section id="t-draft" class="hide">
+ <div class="card" id="onb">
+  <h2>เริ่มใช้ได้ทันที ไม่ต้องตั้งค่า</h2>
+  <ol style="padding-left:22px;margin:6px 0"><li>กรอกเรื่องและวัตถุประสงค์ กด "สร้างร่าง" แล้วคัดลอกคำสั่งไปวางใน AI ที่คุณใช้อยู่</li><li>นำคำตอบกลับมาวาง แก้ไขร่าง แล้วกด "แก้แล้ว → เสนอเป็นแนวปฏิบัติ" เพื่อให้โปรแกรมจำวิธีเขียนของคุณ</li><li>ใส่ข้อมูลหน่วยงานในแท็บตั้งค่าเมื่อพร้อม ร่างจะเติมชื่อส่วนราชการให้เอง</li></ol>
+  <div class="row"><button id="onbx">ซ่อนคำแนะนำนี้</button></div>
+ </div>
+ <div class="card">
+  <h2>① ข้อมูลหนังสือ</h2><p class="mut" style="margin:4px 0">เริ่มเร็ว (เติมเรื่องและวัตถุประสงค์ตัวอย่าง):</p><div id="pre" class="chips"><button type="button">ขอความอนุเคราะห์วิทยากร</button><button type="button">ขออนุมัติจัดประชุม</button><button type="button">เชิญประชุม</button><button type="button">ขออนุมัติเดินทางไปราชการ</button><button type="button">รายงานผลการดำเนินงาน</button><button type="button">ขออนุมัติจัดซื้อ</button></div><label>แบบหนังสือ</label><select id="form"><option value="หนังสือภายนอก">หนังสือภายนอก</option><option value="หนังสือภายใน (บันทึกข้อความ)">หนังสือภายใน (บันทึกข้อความ)</option><option value="หนังสือประทับตรา">หนังสือประทับตรา</option><option value="คำสั่ง">คำสั่ง</option><option value="ประกาศ">ประกาศ</option><option value="รายงานการประชุม">รายงานการประชุม</option></select>
+  <label>เรื่อง</label><input id="subj" placeholder="เช่น ขอความอนุเคราะห์วิทยากร">
+  <label>เรียน / ถึง</label><input id="to">
+  <label>อ้างถึง (ถ้ามี) / สิ่งที่ส่งมาด้วย (ถ้ามี)</label><input id="ref">
+  <label>วัตถุประสงค์และรายละเอียดที่ต้องการให้ปรากฏ</label><textarea id="goal"></textarea>
+  <div class="row"><button class="pri" id="gen">สร้างร่าง</button><button id="newdoc" type="button">เริ่มเอกสารใหม่</button></div>
+  <p class="mut" id="gst">โหมดคัดลอกคำสั่ง (ไม่ต้องมี API key) เปลี่ยนวิธีได้ในแท็บตั้งค่า</p>
+ </div>
+ <div class="card hide" id="manc"><h2>โหมดคัดลอกคำสั่ง (ไม่ต้องมี API key)</h2><p class="mut">1) คัดลอกคำสั่ง 2) เปิด AI ที่เลือก วางคำสั่งแล้วรอคำตอบ 3) คัดลอกคำตอบกลับมาวางด้านล่าง</p><textarea id="mprompt" readonly=""></textarea><p class="mut" id="mnote"></p><div class="row"><button id="mcopy">คัดลอกคำสั่ง</button><button type="button" id="mopen" style="width: 100%; display: block;"><span id="mopenb">คัดลอกและเปิด Claude</span></button></div><label>วางคำตอบจาก AI ที่นี่</label><textarea id="mpaste"></textarea><div class="row"><button id="mclip">วางจากคลิปบอร์ด</button><button class="pri" id="muse">ใช้ร่างนี้</button></div></div>
+ <div class="card hide" id="outc">
+  <h2>② ร่างและตรวจทาน (แก้ไขได้ในช่องนี้ หน้ากระดาษเปลี่ยนตาม)</h2>
+  <textarea id="out"></textarea>
+  <p class="mut" id="used"></p>
+  <p class="warn">ร่างจาก AI ต้องให้เจ้าหน้าที่ตรวจสอบความถูกต้องก่อนนำไปใช้ทุกครั้ง</p>
+  <div class="row"><button id="copy">คัดลอก</button><button id="sug">แก้แล้ว → เสนอเป็นแนวปฏิบัติ</button></div>
+  <div class="row"><button class="pri" id="prt">พิมพ์ / บันทึกเป็น PDF</button><button id="wrd">ดาวน์โหลด Word</button></div>
+  <p class="mut" id="pst"></p>
+  <div id="pfb" class="hide"><p class="warn" style="margin:6px 0">หน้าต่างพิมพ์ไม่ขึ้น? ลองเปิดเป็นหน้าสำหรับพิมพ์ แล้วกดปุ่มพิมพ์ในหน้านั้น</p><div class="row"><button id="pfb-open">เปิดหน้าสำหรับพิมพ์ / บันทึก PDF</button></div></div>
+  <p class="mut" style="font-size:13px">รูปแบบพิมพ์ตามค่าที่ตรวจจากระเบียบ ตรวจเทียบกับแบบของหน่วยงานก่อนใช้งานจริง</p>
+  <details><summary>ไฟล์เก็บที่ไหน / ต่อเครื่องพิมพ์</summary><ul><li><b>ดาวน์โหลด Word, บันทึกการตรวจทาน, กฎ (JSON)</b>: คอมพิวเตอร์ที่ใช้ Chrome หรือ Edge จะขึ้นหน้าต่างให้เลือกโฟลเดอร์และชื่อไฟล์ / iPhone และ iPad จะขึ้นหน้าต่างแชร์ ให้เลือก "บันทึกลงไฟล์" แล้วเลือกโฟลเดอร์ (ในเครื่องหรือ iCloud Drive) / เบราว์เซอร์อื่นจะบันทึกลงโฟลเดอร์ดาวน์โหลด (iPhone: แอป ไฟล์ &gt; ดาวน์โหลด) โปรแกรมจะบอกชื่อไฟล์และที่เก็บใต้ปุ่มทุกครั้ง</li><li><b>PDF</b>: กด "พิมพ์ / บันทึกเป็น PDF" แล้วเลือก "บันทึกเป็น PDF" เป็นปลายทางในหน้าต่างพิมพ์ จะเลือกโฟลเดอร์ได้ / iPhone: ถ่างสองนิ้วที่หน้าตัวอย่าง แล้วกดแชร์ เลือก "บันทึกลงไฟล์"</li><li><b>พิมพ์</b>: โปรแกรมเปิดหน้าต่างพิมพ์ของเครื่อง ซึ่งแสดงเครื่องพิมพ์ที่ติดตั้งไว้ทั้งแบบต่อสาย USB แบบเครือข่าย และแบบไร้สาย (โปรแกรมเลือกหรือส่งตรงเข้าเครื่องพิมพ์เองไม่ได้ ต้องเพิ่มเครื่องพิมพ์ในระบบของเครื่องก่อน) / iPhone ใช้ได้กับเครื่องพิมพ์ที่รองรับ AirPrint และอยู่ Wi-Fi เดียวกัน</li></ul></details>
+  <div class="row"><button id="lintb">ตรวจก่อนส่งออก</button><button id="diffb">ดูการเปลี่ยนแปลง</button><button id="audb">ส่งออกบันทึกการตรวจทาน</button></div>
+  <div id="preflight" class="hide" style="border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px"></div><div id="postbadge" class="hide" style="border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px;margin-top:8px"></div><div id="lintp" class="hide"></div>
+  <div class="row hide" id="lintgo"><button id="lint-go">ส่งออกต่อแม้มีข้อผิดพลาด</button></div>
+  <div id="diffp" class="hide"></div>
+  <div id="chk"><h2 style="margin-top:14px">③ ก่อนลงนาม</h2><label>สถานะเอกสาร (ผู้ใช้กำหนดเอง)</label><select id="docst"><option>ร่างใหม่</option><option>แก้ไขแล้ว</option><option>ตรวจทานแล้ว</option><option>ได้รับอนุมัติแล้ว</option></select>
+  <label class="ck"><input type="checkbox" class="ckb"> ข้อเท็จจริง ตัวเลข วันที่ ชื่อ และไฟล์แนบถูกต้องครบถ้วน</label><label class="ck"><input type="checkbox" class="ckb"> อำนาจหน้าที่ ระเบียบ และแหล่งอ้างอิงที่อ้างถึงตรวจกับต้นฉบับแล้ว</label><label class="ck"><input type="checkbox" class="ckb"> รูปแบบสารบรรณ คำขึ้นต้น-ลงท้าย และผู้ลงนามถูกต้อง</label><label class="ck"><input type="checkbox" class="ckb"> ไม่มีข้อมูลส่วนบุคคลหรือความลับที่ไม่พึงเปิดเผย</label></div>
+ </div>
+ <div class="card prev" id="prevc"><div class="prev-h"><b>หน้ากระดาษตัวอย่าง A4</b><span class="mut" id="prev-s"></span><button class="sm" id="pfull" type="button">ขยาย</button></div><div class="pw" id="pw" style="height: 0px;"><div class="paper" id="paper" style="transform: scale(0);"></div></div></div>
+ <div class="card hide" id="rulec">
+  <h2>บันทึกเป็นแนวปฏิบัติ</h2><div id="rdiff" class="hide"></div><div id="rman" class="hide"><p class="mut">โหมดคัดลอก: คัดลอกคำสั่งนี้ไปถาม AI ให้สรุปกฎ แล้ววางคำตอบในช่องกฎด้านล่าง หรือพิมพ์กฎเองได้เลย</p><button id="rcopy">คัดลอกคำสั่งสรุปกฎ</button></div>
+  <label>กฎสั้นๆ (ให้ AI ทำตามครั้งต่อไป)</label><textarea id="rtext"></textarea>
+  <label>เหตุผล (จำเป็น)</label><input id="rwhy">
+  <label class="ck"><input type="checkbox" id="rgen"> ใช้ซ้ำได้กับหนังสือฉบับอื่น (ไม่ใช่การแก้เฉพาะฉบับนี้)</label>
+  <div class="row"><select id="rscope"><option value="user">ใช้เฉพาะผู้ใช้นี้</option><option value="org">ใช้ทั้งหน่วยงาน (ข้อมูลในเครื่องนี้ แชร์ด้วย JSON)</option></select><select id="rform"><option value="*">ทุกแบบหนังสือ</option><option value="หนังสือภายนอก">หนังสือภายนอก</option><option value="หนังสือภายใน (บันทึกข้อความ)">หนังสือภายใน (บันทึกข้อความ)</option><option value="หนังสือประทับตรา">หนังสือประทับตรา</option><option value="คำสั่ง">คำสั่ง</option><option value="ประกาศ">ประกาศ</option><option value="รายงานการประชุม">รายงานการประชุม</option></select></div>
+  <div class="row"><button class="pri" id="rsave">บันทึก</button></div>
+  <p class="mut" id="rst"></p>
+ </div>
+</section>
+
+<section id="t-rules" class="">
+ <div class="card"><h2>ชั้นที่ 1 — ระเบียบงานสารบรรณ (ล็อก แก้ไม่ได้)</h2>
+  <p class="mut">รูปแบบตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ ภาษาราชการ และกฎหมายระเบียบพัสดุ แนวปฏิบัติที่ขัดกับชั้นนี้ AI จะไม่ทำตามและจะเตือน</p><div class="row"><button id="l1view">ดูข้อความเต็ม (อ่านอย่างเดียว)</button></div><p class="mut" id="l1st">ลำดับความสำคัญ: ชั้นที่ 1 (ล็อก) &gt; ชั้นที่ 2 (คู่มือ PDF) &gt; ชั้นที่ 3 (กฎหน่วยงาน) · ตรวจแบบ Fail-closed</p></div>
+<dialog id="l1dlg" style="max-width:640px;width:calc(100% - 24px);border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--card);color:var(--tx)"><h2>ชั้นที่ 1 — ระเบียบงานสารบรรณ (ล็อก แก้ไม่ได้)</h2><p class="mut">อ่านอย่างเดียว แก้ไขไม่ได้ในโปรแกรมนี้ ตรวจต้นฉบับก่อนลงนามทุกครั้ง</p><ul><li>รูปแบบหนังสือ 6 แบบตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ: หนังสือภายนอก หนังสือภายใน (บันทึกข้อความ) หนังสือประทับตรา คำสั่ง ประกาศ รายงานการประชุม</li><li>ห้ามแต่งข้อเท็จจริง ตัวเลข วันที่ ชื่อ เลขมาตรา หรือเลขที่หนังสืออ้างอิงเอง ข้อมูลไม่ทราบให้ใส่ [ ]</li><li>ใช้ภาษาราชการ คำขึ้นต้น-ลงท้าย และตำแหน่งผู้ลงนามตามแบบของหนังสือแต่ละประเภท</li><li>ห้ามอ้างเลขข้อ/มาตรา/ชื่อระเบียบที่ไม่อยู่ในแหล่งอ้างอิงที่หน่วยงานรับรอง</li><li>กฎชั้นที่ 3 ที่ขัดกับชั้นนี้จะถูกบล็อก ส่วนที่ขัดกับชั้นที่ 2 จะแจ้งเป็นทางเลือกอ้างอิงตามคู่มือ</li></ul><div class="row"><button class="pri" id="l1close">ปิด</button></div></dialog>
+<div class="card"><h2>ชั้นที่ 2 — คู่มือ PDF (แก้ไขได้ / แทนที่ได้)</h2>
+  <p class="mut">คู่มือ เช่น คำในภาษาราชการ ศัพท์ และราชาศัพท์ คู่มือการเขียนหนังสือราชการ เก็บเป็นไฟล์ PDF โปรแกรมแยกข้อความ + จัดทำดัชนีไว้ตอนอัปโหลด ไม่โยนไฟล์ดิบทั้งก้อนเข้า AI ทุกครั้ง</p>
+  <div class="row"><button id="l2up">อัปโหลด / แทนที่ PDF</button><button id="l2prev">ดูตัวอย่างข้อความที่อ่านได้</button><button id="l2clear">ลบคู่มือ PDF</button></div>
+  <input type="file" id="l2file" accept=".pdf,application/pdf" class="hide">
+  <label>โหมดอ้างอิงก่อนร่าง</label><select id="l2mode"><option value="relevant">อ้างอิงเฉพาะจุดที่เกี่ยวข้อง</option><option value="force">บังคับอ้างอิงก่อนร่าง</option></select>
+  <p class="mut" id="l2meta">ยังไม่มีคู่มือ PDF</p>
+  <div class="row"><button id="l2sumtoggle" aria-expanded="false">คู่มือแบบย่อสั้น ▸ เปิด</button></div>
+  <div id="l2sumbox" class="hide" style="max-height:260px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px;white-space:pre-wrap"></div>
+  <div id="l2prevbox" class="hide" style="max-height:220px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px;white-space:pre-wrap"></div>
+  <p class="mut" id="l2chunks"></p>
+  <p class="mut" id="l2warn"></p></div>
+ <div class="card"><h2>ชั้นที่ 3 — กฎของหน่วยงาน (แก้ได้)</h2>
+  <p class="mut">พิมพ์กฎได้โดยตรง ไม่ต้องนำร่างกลับมาวาง เช่น สิ่งที่คุณแก้ประจำในแชต AI</p>
+  <label>กฎสั้นๆ (ให้ AI ทำตามครั้งต่อไป)</label><textarea id="r2text"></textarea>
+  <p class="mut hide" id="r2warn" style="color:var(--warn)"></p><label>เหตุผล (ถ้ามี)</label><input id="r2why">
+  <div class="row"><select id="r2scope"><option value="user">ใช้เฉพาะผู้ใช้นี้</option><option value="org">ใช้ทั้งหน่วยงาน (ข้อมูลในเครื่องนี้ แชร์ด้วย JSON)</option></select><select id="r2form"><option value="*">ทุกแบบหนังสือ</option><option value="หนังสือภายนอก">หนังสือภายนอก</option><option value="หนังสือภายใน (บันทึกข้อความ)">หนังสือภายใน (บันทึกข้อความ)</option><option value="หนังสือประทับตรา">หนังสือประทับตรา</option><option value="คำสั่ง">คำสั่ง</option><option value="ประกาศ">ประกาศ</option><option value="รายงานการประชุม">รายงานการประชุม</option></select></div>
+  <div class="row"><button class="pri" id="r2save">เพิ่มกฎ</button><button id="r2l2">ดูข้อความในคู่มือที่เกี่ยวข้อง</button></div>
+  <p class="mut" id="r2st"></p>
+ </div>
+ <div class="card"><h2>แนวปฏิบัติที่บันทึกไว้</h2><div id="rlist"><p class="mut">ยังไม่มีแนวปฏิบัติ</p></div>
+  <div class="row"><button id="exp">ส่งออก JSON</button><button id="imp">นำเข้า JSON</button></div>
+  <input type="file" id="file" accept=".json,application/json" class="hide">
+  <p class="mut" id="mst"></p></div>
+  <div class="card"><h2>ประวัติการแก้ไข (สรุป)</h2><p class="mut">เก็บในเครื่องนี้เท่านั้น ไม่รวมในไฟล์ JSON โปรแกรมเก็บแค่จำนวนบรรทัดที่แก้ และเก็บข้อความที่แก้ซ้ำแบบเดียวกัน 2 ครั้งขึ้นไปเฉพาะบรรทัดที่ไม่มีเลขบัตร เบอร์โทร อีเมล หรือคำที่ตั้งให้ปิดบัง เพื่อช่วยชี้ว่าการแก้ใดน่าจะเป็นแนวปฏิบัติ</p><div id="hlist"><div class="mut" style="margin: 4px 0px;">ยังไม่มีประวัติ จะเริ่มบันทึกเมื่อคุณแก้ร่างแล้วส่งออก หรือกด "แก้แล้ว → เสนอเป็นแนวปฏิบัติ"</div></div><div class="row"><button id="hclr">ล้างประวัติ</button></div></div>
+</section>
+
+<section id="t-set" class="hide">
+ <div class="card">
+  <h2>วิธีใช้งาน</h2>
+  <p class="mut">แตะหัวข้อเพื่อเปิดอ่าน</p>
+  <details open=""><summary>เริ่มต้นใน 3 ขั้นตอน</summary><ol><li>แท็บ "ตั้งค่า": กรอก "ข้อมูลหน่วยงาน" ครั้งเดียว แล้วกด "บันทึกการตั้งค่า" (ข้ามได้ ใช้งานได้เลย แต่ร่างจะมี [ ] ให้เติมเอง)</li><li>เลือก "วิธีเรียกใช้ AI" ด้านล่าง (ค่าตั้งต้นคือคัดลอกคำสั่ง ไม่ต้องมี key)</li><li>แท็บแรก: เลือกแบบหนังสือ กรอกเรื่องกับวัตถุประสงค์ กด "สร้างร่าง" แล้วตรวจ แก้ไข และส่งออก</li></ol></details>
+  <details><summary>ทำความรู้จักหน้าจอ</summary><ul><li><b>ซ้าย</b>: ① ข้อมูลหนังสือ ② ร่างและตรวจทาน (บนมือถือเรียงลงมา)</li><li><b>ขวา</b>: หน้ากระดาษ A4 ตัวอย่าง เปลี่ยนตามที่คุณแก้ร่างทันที ช่องที่ยังต้องกรอก ([ ]) ไฮไลต์สีเหลือง</li><li><b>ป้ายมุมขวาบน</b>: เขียว = ผ่านการตรวจเบื้องต้น เหลือง = มีข้อควรตรวจ แดง = มีข้อต้องแก้</li><li><b>แท็บ</b>: แท็บแรก (หน้าทำงานหลัก) / แนวปฏิบัติ (กฎที่โปรแกรมจำ) / ตั้งค่า</li></ul></details>
+  <details><summary>เลือกวิธีเรียกใช้ AI (3 แบบ)</summary><ul><li><b>คัดลอกคำสั่ง</b> (ไม่ต้องมี key ใช้แผนฟรีหรือเสียเงินของ AI ก็ได้): กด "สร้างร่าง" แล้วกด "คัดลอกและเปิด ..." วางคำสั่งในแชต AI ที่เลือก (ChatGPT, Gemini, Claude, Copilot หรือลิงก์เอง) รอคำตอบ คัดลอกกลับมาวางในช่อง (หรือกด "วางจากคลิปบอร์ด") แล้วกด "ใช้ร่างนี้"</li><li><b>API key ของตัวเอง</b>: เลือก Claude หรือ Gemini ใส่ key ได้ร่างทันทีโดยไม่ต้องคัดลอก คิดค่าบริการตามการใช้งาน ชื่อรุ่นโมเดลแก้ได้ในช่อง (Gemini ควรตรวจชื่อรุ่นปัจจุบันใน Google AI Studio)</li><li><b>ระบบกลางของหน่วยงาน</b>: ใส่ URL และรหัสเข้าใช้งานที่ผู้ดูแลให้ ไม่ต้องมี key</li></ul><p>เปลี่ยนวิธีได้ทุกเมื่อ แล้วกด "บันทึกการตั้งค่า"</p></details>
+  <details><summary>สร้างร่างและแก้ไข</summary><ul><li>แบบหนังสือที่เลือกได้: ภายนอก, ภายใน (บันทึกข้อความ), ประทับตรา, คำสั่ง, ประกาศ, รายงานการประชุม</li><li>ยิ่งบอกวัตถุประสงค์ละเอียด (ใคร ขออะไร วันเวลา สถานที่) ร่างยิ่งตรง ข้อมูลที่ไม่ทราบ AI จะใส่เป็น [ ] ไม่แต่งเอง</li><li>แก้ร่างได้โดยตรงในช่อง ② ควรให้ส่วนหัวขึ้นต้นบรรทัดด้วยคำว่า ที่ / เรื่อง / เรียน / อ้างถึง / สิ่งที่ส่งมาด้วย และเนื้อความหนึ่งย่อหน้าต่อหนึ่งบรรทัด เพื่อให้จัดหน้ากระดาษถูกต้อง</li><li>ท้ายหนังสือให้จบที่ชื่อผู้ลงนามในวงเล็บและตำแหน่ง ส่วนราชการเจ้าของเรื่อง โทร โทรสาร อีเมล โปรแกรมเติมให้จากข้อมูลหน่วยงาน (เฉพาะหนังสือภายนอก)</li></ul></details>
+  <details><summary>ตรวจก่อนส่งออก</summary><ul><li>ตรวจด้วยกฎ ไม่ใช้ AI: กดปุ่ม "ตรวจก่อนส่งออก" หรือระบบตรวจให้เองทุกครั้งที่พิมพ์/ดาวน์โหลด</li><li><b>ต้องแก้</b>: มี [ ] ค้าง, มีรหัส {{...}} ค้าง, ขาดเรื่อง/เรียน/เนื้อความ/ผู้ลงนาม, หนังสือภายนอกไม่มีคำลงท้าย ปุ่มพิมพ์/Word จะมีรูปกุญแจ และต้องกด "ส่งออกต่อแม้มีข้อผิดพลาด" จึงจะไปต่อ</li><li><b>ควรตรวจ</b>: ไม่มีเลขที่/ส่วนราชการ/วันที่, วันที่ไม่ใช่รูปแบบ วัน เดือนเต็ม พ.ศ., เนื้อความย่อหน้าเดียว, บันทึกข้อความมีคำลงท้าย</li><li>การผ่านการตรวจไม่ได้รับรองว่าเนื้อหาถูกต้อง ผู้ตรวจต้องอ่านเองทุกฉบับ</li></ul></details>
+  <details><summary>พิมพ์ / PDF และดาวน์โหลด Word (ครบทั้ง 6 แบบ)</summary><ul><li>จัดหน้าตามระเบียบงานสารบรรณ: A4 ขอบซ้าย 3 ซม. ขอบขวา 2 ซม. บรรทัดปกติ TH SarabunPSK 16 พอยต์ ย่อหน้า 2.5 ซม.</li><li><b>ตราครุฑ</b> (ข้อ 11-20, 71-76 ของระเบียบ): หนังสือภายนอก คำสั่ง ประกาศ และหนังสือประทับตรา สูง 3 ซม. กึ่งกลางหน้า / บันทึกข้อความ สูง 1.5 ซม. มุมบนซ้าย / รายงานการประชุม ไม่มีตราครุฑหัวกระดาษ</li><li><b>หนังสือประทับตรา</b>: เว้นช่องกลม 4.5 ซม. สำหรับประทับตราชื่อส่วนราชการ (เส้นประขึ้นเฉพาะในหน้าตัวอย่าง ไม่พิมพ์ออกมา) ชื่อส่วนราชการ ส่วนราชการเจ้าของเรื่อง และโทร./ที่ตั้ง ดึงจากข้อมูลหน่วยงาน</li><li><b>ตัวเลข</b>: เลือกเลขไทยหรืออารบิกในช่อง "ตัวเลขในหนังสือ" (ข้อมูลหน่วยงาน) แปลงเฉพาะหน้าตัวอย่าง ตอนพิมพ์ และไฟล์ Word ข้อความในช่องร่างคงเดิม อีเมลและลิงก์ไม่ถูกแปลง</li><li>รูปแบบหน้ากระดาษปรับในโปรแกรมไม่ได้ ถ้าต้องการแก้ ให้ดาวน์โหลด Word หรือคัดลอกข้อความไปแก้เอง ตำแหน่งแนวนอนบางส่วนเป็นค่าประมาณ ควรเทียบแบบของหน่วยงานก่อนใช้จริง</li><li>ต้องมีฟอนต์ TH SarabunPSK ในเครื่อง ถ้าไม่มีจะใช้ฟอนต์ใกล้เคียง</li><li>ตราครุฑ: อัปโหลดภาพในช่องข้อมูลหน่วยงาน ใช้ในหน้าตัวอย่างและหน้าพิมพ์ ไฟล์ Word จะเว้นที่ว่างให้แทรกภาพเอง</li></ul></details>
+  <details><summary>สอนให้โปรแกรมจำวิธีเขียนของคุณ (แนวปฏิบัติ)</summary><ul><li><b>จากการแก้ร่าง</b>: แก้ร่างแล้วกด "แก้แล้ว → เสนอเป็นแนวปฏิบัติ" (โหมด API ให้ AI สรุปกฎให้ โหมดคัดลอกมีปุ่มคัดลอกคำสั่งสรุปกฎ หรือพิมพ์เอง) ตรวจกฎ กรอกเหตุผล เลือกขอบเขต และติ๊ก "ใช้ซ้ำได้กับหนังสือฉบับอื่น" แล้วบันทึก (ถ้าเป็นการแก้เฉพาะฉบับ เช่น ชื่อ วันที่ ตัวเลข ไม่ควรบันทึกเป็นกฎ) ดูสรุปการแก้ย้อนหลังและการแก้ที่ซ้ำกันได้ในแท็บ "แนวปฏิบัติ"</li><li><b>เพิ่มเอง</b>: แท็บ "แนวปฏิบัติ" การ์ด "เพิ่มแนวปฏิบัติเอง" ไม่ต้องมีร่าง</li><li><b>ขอบเขต</b>: เฉพาะผู้ใช้นี้ หรือทั้งหน่วยงาน และเลือกใช้กับแบบหนังสือใดแบบหนึ่งหรือทุกแบบ</li><li>ครั้งต่อไปโปรแกรมใส่กฎที่ตรงกับแบบหนังสือลงในคำสั่ง สูงสุด 8 ข้อ (ข้อที่ปักหมุดก่อน ตามด้วยข้อที่ใช้บ่อยและข้อใหม่) ท้ายร่างบอกว่ากฎข้อใดถูกใช้</li><li>จัดการกฎ: ติ๊กเปิด/ปิด ปักหมุด ★ ลบ (กดสองครั้งเพื่อยืนยัน)</li><li>เขียนกฎเป็นประโยคเดียว ชัดเจน เช่น "ในหนังสือขอความอนุเคราะห์ ปิดท้ายด้วย จึงเรียนมาเพื่อโปรดพิจารณา" และไม่ใส่ชื่อบุคคลหรือข้อมูลเฉพาะเรื่อง</li><li>กฎที่ขัดกับระเบียบสารบรรณ AI จะข้ามและเตือน กฎมีผลเฉพาะรอบที่โปรแกรมส่งให้ AI</li></ul></details>
+  <details><summary>ปิดบังข้อมูลก่อนส่งให้ AI</summary><ul><li>เปิดเป็นค่าตั้งต้น แทนเลขบัตร 13 หลัก เบอร์โทร อีเมล และคำที่คุณระบุในช่อง "คำหรือชื่อที่ต้องปิดบังเสมอ" ด้วยรหัสเช่น {{ID1}} แล้วคืนค่าให้เมื่อได้ร่างกลับมา</li><li>ครอบคลุมเลขบัตรและเบอร์โทรทั้งเลขอารบิกและเลขไทย แต่ไม่สามารถรับประกันการปกปิดข้อมูลทุกชนิด ควรอ่านคำสั่งก่อนส่งทุกครั้ง</li><li>ถ้าปิดหน้าก่อนวางคำตอบกลับ รหัสอาจคืนค่าไม่ได้ ระบบจะเตือนว่ามีรหัสค้าง</li></ul></details>
+  <details><summary>เปรียบเทียบและบันทึกการตรวจทาน</summary><ul><li>"ดูการเปลี่ยนแปลง": แสดงบรรทัดที่ลบ/เพิ่มเทียบกับร่างเดิมของ AI</li><li>"ส่งออกบันทึกการตรวจทาน": ได้ไฟล์ข้อความมี เวลา แบบหนังสือ เรื่อง แนวปฏิบัติที่ใช้ การเปลี่ยนแปลง ผลตรวจ และแนวปฏิบัติใหม่พร้อมเหตุผล ใช้แนบแฟ้มได้</li></ul></details>
+  <details><summary>ข้อมูลหน่วยงาน</summary><ul><li>กรอกครั้งเดียว: ชื่อ ที่อยู่ รหัสเลขที่หนังสือ ผู้ลงนาม หมายเหตุ และข้อมูลส่วนท้าย (ส่วนราชการเจ้าของเรื่อง โทร โทรสาร อีเมล ผู้ประสานงาน)</li><li>ข้อมูลส่วนท้ายไม่ถูกส่งให้ AI โปรแกรมเติมเองในหนังสือภายนอก</li><li>กด "บันทึกการตั้งค่า" ทุกครั้งที่แก้ไข</li></ul></details>
+  <details><summary>สำรอง ย้าย และแชร์ข้อมูล</summary><ul><li>ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์ของเครื่องนี้ ถ้าล้างข้อมูลเว็บ ใช้โหมดส่วนตัว หรือเปลี่ยนเบราว์เซอร์/เครื่อง ข้อมูลจะไม่ตามไป</li><li>แท็บแนวปฏิบัติ: "ส่งออก JSON" เป็นระยะ และ "นำเข้า JSON" เพื่อย้ายเครื่องหรือแชร์กฎให้เพื่อนร่วมงาน (ไฟล์มีกฎและข้อมูลหน่วยงาน ไม่มี API key รหัสระบบกลาง และภาพตราครุฑ)</li></ul></details>
+  <details><summary>ปุ่มเริ่มเร็ว กู้คืนร่าง ขยายหน้ากระดาษ และตัวอย่างกฎ</summary><ul><li><b>เริ่มเร็ว</b>: ปุ่มหัวข้อที่ใช้บ่อยเติมเรื่องกับวัตถุประสงค์ตัวอย่าง (มี [ ] ให้แก้) ไม่เขียนทับช่องที่พิมพ์ไว้แล้ว</li><li><b>กู้คืนร่าง</b>: ร่างที่ยังไม่ส่งออกถูกเก็บอัตโนมัติ ค่าตั้งต้นเก็บเฉพาะแท็บนี้ (หายเมื่อปิดแท็บ) เลือกเก็บถาวรในเครื่องได้ที่แท็บตั้งค่า "ความปลอดภัยของข้อมูล" ปุ่ม "เริ่มเอกสารใหม่" ล้างร่างทั้งหมด</li><li><b>ขยายหน้ากระดาษ</b>: ปุ่ม "ขยาย" ที่การ์ดหน้ากระดาษ (กด Esc หรือ "ย่อ" เพื่อกลับ)</li><li><b>ตัวอย่างกฎ</b> (แท็บแนวปฏิบัติ): แสดงข้อความที่จะส่งให้ AI และลำดับที่ถูกเลือก ไม่ได้เรียก AI จริง</li><li>ถ้า AI ไม่ตอบภายใน 90 วินาที โปรแกรมจะยกเลิกและแจ้งให้ลองใหม่</li></ul></details>
+  <details><summary>ความปลอดภัยของ key แหล่งอ้างอิง และรายการตรวจก่อนลงนาม</summary><ul><li><b>key และรหัสระบบกลาง</b>: เลือก "จำไว้" หรือใช้ชั่วคราว (หายเมื่อปิดหรือโหลดหน้าใหม่) ปุ่ม "ลบ API key และรหัสทั้งหมด" ล้างออกจากโปรแกรม ไม่รวมใน JSON และไม่ฝังในไฟล์ ที่เก็บในเบราว์เซอร์ไม่ใช่ที่เก็บแบบเข้ารหัส</li><li><b>URL ระบบกลาง</b>ต้องเป็น https:// และไม่ฝังชื่อผู้ใช้/รหัสผ่าน โปรแกรมไม่ส่งคุกกี้ และไม่ตามการเปลี่ยนเส้นทาง</li><li><b>แหล่งอ้างอิง</b> (แท็บตั้งค่า): ใส่ ชื่อแหล่ง | URL | วันที่ตรวจสอบ ถ้าไม่ใส่ AI ถูกสั่งไม่ให้อ้างเลขข้อ/มาตรา และตัวตรวจเตือนเมื่อร่างอ้างเลขข้อ ผู้ตรวจต้องเทียบกับต้นฉบับเอง AI อ่าน URL ไม่ได้</li><li><b>สถานะและรายการตรวจก่อนลงนาม</b>: ผู้ใช้ติ๊กและเลือกสถานะเอง ไม่มีผลต่อการส่งออก แต่บันทึกลงไฟล์บันทึกการตรวจทาน</li><li>ข้อความท้ายร่าง "AI ระบุว่าใช้แนวปฏิบัติ" ไม่ใช่การยืนยันว่า AI ทำตามจริง ต้องอ่านร่างเอง</li><li>ขอบเขต "ทั้งหน่วยงาน" คือข้อมูลในเครื่องนี้ แชร์ผ่านส่งออก/นำเข้า JSON ไม่ซิงก์อัตโนมัติ</li></ul></details>
+  <details><summary>ติดตั้งเป็นแอป (PWA)</summary><ul><li>ต้องเปิดผ่านที่อยู่ https:// (หรือ localhost) เช่น อัปโหลดไปโฮสต์ฟรี (GitHub Pages, Netlify, Cloudflare Pages) ตั้งชื่อไฟล์หลักเป็น index.html และวางไฟล์ sw.js ไว้โฟลเดอร์เดียวกัน (ไม่มี sw.js ก็ติดตั้งได้ แต่ไม่รองรับออฟไลน์)</li><li><b>iPhone/iPad (Safari)</b>: ปุ่มแชร์ → เพิ่มลงในหน้าจอโฮม</li><li><b>Android (Chrome)</b>: ปุ่ม "ติดตั้งแอป" ด้านบน หรือเมนู ⋮ → ติดตั้งแอป</li><li><b>Windows / Mac / Chromebook (Chrome, Edge)</b>: ปุ่ม "ติดตั้งแอป" หรือไอคอนติดตั้งที่แถบที่อยู่ / <b>Safari บน Mac</b>: ไฟล์ → เพิ่มไปยัง Dock</li><li>ข้อมูลที่บันทึกอยู่ในเบราว์เซอร์ของโดเมนนั้น ถ้าย้ายโดเมนหรือโฮสต์ใหม่ ต้องส่งออก/นำเข้า JSON</li><li>ปุ่ม ◐ ที่หัวหน้า สลับโหมด อัตโนมัติ / มืด / สว่าง</li></ul><p class="mut" id="pwa-st">พร้อมติดตั้ง (iPhone/iPad ใช้ปุ่มแชร์ → เพิ่มลงในหน้าจอโฮม)</p></details>
+  <details><summary>แก้ปัญหาเบื้องต้น</summary><ul><li><b>กดคัดลอกแล้วไม่ติด</b>: แตะค้างในกล่องคำสั่ง เลือกทั้งหมด แล้วคัดลอก</li><li><b>ขึ้นว่า API key ไม่ถูกต้อง</b>: ตรวจ key และผู้ให้บริการที่เลือก ขึ้นว่าใช้ถี่เกินไป ให้รอสักครู่</li><li><b>มีรหัส {{...}} ค้างในร่าง</b>: ปิดหน้าไปก่อนวางคำตอบ ให้แทนด้วยข้อมูลจริงเอง</li><li><b>หน้ากระดาษไม่เหมือนที่คาด</b>: ตรวจว่าบรรทัดส่วนหัวขึ้นต้นด้วย ที่/เรื่อง/เรียน และมีฟอนต์ TH SarabunPSK</li><li><b>เปิดจากแอปไฟล์แล้วใช้ไม่ได้หรือข้อมูลไม่เก็บ</b>: ควรเปิดไฟล์ผ่านเบราว์เซอร์หรือแอปที่รันสคริปต์ได้ หน้าตัวอย่างของแอปไฟล์มักไม่รัน</li><li><b>ปุ่มพิมพ์ไม่ขึ้นหน้าต่างพิมพ์บนมือถือ</b>: กดปุ่ม "เปิดหน้าสำหรับพิมพ์ / บันทึก PDF" ที่ขึ้นใต้ปุ่มพิมพ์ หรือเปิดไฟล์นี้ใน Safari (ไม่ใช้โหมดแอปบนหน้าจอโฮม) หรือใช้ดาวน์โหลด Word หรือเปิดบนคอมพิวเตอร์</li></ul></details>
+  <details><summary>ข้อควรระวัง</summary><ul><li>ร่างจาก AI ต้องให้เจ้าหน้าที่ตรวจสอบก่อนใช้ทุกครั้ง โปรแกรมนี้ไม่ใช่คำปรึกษาด้านกฎหมายหรือระเบียบ</li><li>อย่าใส่ข้อมูลลับหรือข้อมูลส่วนบุคคลที่หน่วยงานไม่อนุญาตให้ส่งให้ผู้ให้บริการ AI และตรวจนโยบายข้อมูลของผู้ให้บริการที่เลือก (โดยเฉพาะบริการระดับฟรี)</li><li>API key ผูกกับค่าใช้จ่ายของบัญชีคุณ ไม่ควรแจกไฟล์พร้อม key และควรตั้งวงเงินใช้จ่าย รหัสระบบกลางที่รั่วไหลควรแจ้งผู้ดูแลให้ยกเลิกทันที</li></ul></details>
+ </div>
+ <div class="card">
+  <h2>การเชื่อมต่อ AI</h2><label>วิธีเรียกใช้ AI</label><select id="s-mode"><option value="manual">คัดลอกคำสั่งไปใช้ในแชต AI (ChatGPT, Gemini, Claude ฯลฯ ไม่ต้องมี API key)</option><option value="api">ใช้ API key ของตัวเอง (Claude หรือ Gemini)</option><option value="central">ใช้ระบบกลางของหน่วยงาน (ใส่ URL + รหัส)</option></select>
+  <label class="ck"><input type="checkbox" id="s-rem"> จำ key/รหัสไว้ในเบราว์เซอร์เครื่องนี้ (ไม่เลือก = ใช้ชั่วคราวจนปิดหรือโหลดหน้าใหม่)</label>
+  <p class="warn">ที่เก็บในเบราว์เซอร์ (LocalStorage) ไม่ใช่ที่เก็บรหัสผ่านแบบเข้ารหัส ผู้ที่ใช้เครื่องเดียวกันหรือโปรแกรมเสริมของเบราว์เซอร์อาจอ่านได้ ควรใช้ key ที่จำกัดวงเงิน และอย่าจำไว้บนเครื่องส่วนกลาง key และรหัสไม่รวมในไฟล์ JSON และไม่ฝังในไฟล์โปรแกรม</p>
+  <div class="row"><button id="s-wipe">ลบ API key และรหัสทั้งหมดออกจากโปรแกรม</button></div><div id="cbox" class="hide"><label>ที่อยู่ระบบกลาง (URL)</label><input id="s-curl" placeholder="https://..."><label>รหัสเข้าใช้งาน</label><input id="s-ccode" type="password" autocomplete="off"><p class="mut">ขอ URL และรหัสจากผู้ดูแลระบบของหน่วยงาน ไม่ต้องมี API key</p></div><div id="manbox"><label>AI ที่ต้องการใช้</label><select id="s-ai"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="copilot">Microsoft Copilot</option><option value="other">อื่นๆ (ใส่ลิงก์เอง)</option></select><input id="s-aiurl" class="hide" placeholder="https://..."></div><div id="apibox" class="hide"><label>ผู้ให้บริการ API</label><select id="s-prov"><option value="anthropic">Anthropic (Claude)</option><option value="gemini">Google Gemini</option></select><div id="gbox" class="hide"><label>Google Gemini API key (สร้างได้ที่ aistudio.google.com เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น)</label><input id="s-gkey" type="password" autocomplete="off"><label>รุ่นโมเดล (ตรวจชื่อรุ่นปัจจุบันใน Google AI Studio)</label><input id="s-gmodel" placeholder="gemini-2.5-flash"><p class="warn">ระดับใช้ฟรีมีโควตาจำกัด และเงื่อนไขการใช้ข้อมูลอาจต่างจากระดับเสียเงิน ควรตรวจก่อนใช้กับงานราชการ</p></div><div id="abox">
+  <label>Anthropic API key (เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ถูกส่งออกไปกับ JSON)</label>
+  <input id="s-key" type="password" autocomplete="off" placeholder="sk-ant-...">
+  <label>รุ่นโมเดล</label><input id="s-model" placeholder="claude-sonnet-5-5">
+  <p class="warn">อย่าแจกไฟล์นี้พร้อม key และเสียค่าใช้ตามจำนวนการเรียกใช้ของบัญชีคุณ</p></div></div>
+ </div>
+ <div class="card">
+  <h2>ความปลอดภัยของข้อมูล</h2><label><input type="checkbox" id="s-mask" style="width:auto"> ปิดบังข้อมูลก่อนส่งให้ AI (เลขบัตร 13 หลัก เบอร์โทร อีเมล และคำที่ระบุด้านล่าง)</label><label>คำหรือชื่อที่ต้องปิดบังเสมอ (บรรทัดละรายการ)</label><textarea id="s-maskw"></textarea>
+  <label class="ck"><input type="checkbox" id="s-dk"> เก็บร่างอัตโนมัติไว้ในเครื่องนี้แม้ปิดเบราว์เซอร์ (ไม่เลือก = เก็บเฉพาะแท็บนี้ หายเมื่อปิดแท็บ ร่างอาจมีข้อมูลสำคัญ ไม่เข้ารหัส)</label><p class="mut">ระบบแทนด้วยรหัส เช่น {{ID1}} แล้วคืนค่าให้เมื่อได้ร่างกลับมา ครอบคลุมเลขบัตรและเบอร์โทร (เลขอารบิกและเลขไทย) อีเมล และคำที่ระบุ แต่ไม่สามารถรับประกันการปกปิดข้อมูลทุกชนิด (เช่น ชื่อ ที่อยู่ หรือรายละเอียดอื่นในเนื้อความ) ควรอ่านคำสั่งก่อนส่งทุกครั้ง</p></div><div class="card"><h2>ข้อมูลหน่วยงาน (กรอกครั้งเดียว)</h2><label>ตัวเลขในหนังสือ (หน้าตัวอย่าง พิมพ์ และ Word)</label><select id="s-num"><option value="th">เลขไทย (๑๒๓)</option><option value="ar">เลขอารบิก (123)</option></select>
+  <label>ชื่อส่วนราชการ</label><input id="s-org">
+  <label>ที่อยู่ส่วนราชการ</label><input id="s-addr">
+  <label>รหัสเลขที่หนังสือ (เช่น ศธ 0210/)</label><input id="s-code">
+  <label>ชื่อและตำแหน่งผู้ลงนาม</label><input id="s-sign">
+  <p class="mut" style="margin:12px 0 0"><b>ข้อมูลส่วนท้ายหนังสือภายนอก</b> (โปรแกรมเติมให้ใต้ผู้ลงนามตามระเบียบ กรอกเฉพาะที่มี)</p>
+  <label>ส่วนราชการเจ้าของเรื่อง (กอง/กลุ่ม/ฝ่าย)</label><input id="s-owner">
+  <label>โทรศัพท์</label><input id="s-tel" type="tel" inputmode="tel" placeholder="เช่น 0 2123 4567">
+  <label>โทรสาร</label><input id="s-fax" type="tel" inputmode="tel">
+  <label>ไปรษณีย์อิเล็กทรอนิกส์ (อีเมล)</label><input id="s-mail" type="email" inputmode="email" autocapitalize="off">
+  <label>ผู้ประสานงาน (ถ้ามี)</label><input id="s-contact" placeholder="ชื่อและเบอร์โทรผู้ประสานงาน">
+  <label>หมายเหตุหน่วยงาน (ข้อความที่ต้องมีทุกฉบับ ถ้ามี)</label><textarea id="s-note"></textarea>
+  <label>แหล่งอ้างอิงที่หน่วยงานรับรอง (บรรทัดละรายการ: ชื่อแหล่ง | URL | วันที่ตรวจสอบ)</label><textarea id="s-refs" placeholder="ระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 | https://... | 18 ธ.ค. 2569"></textarea>
+  <label>ภาพตราครุฑ (ไม่บังคับ ใช้ในหน้าพิมพ์ ถ้าไม่ใส่จะเว้นที่ว่างไว้)</label><input type="file" id="s-gar" accept="image/*"><p class="mut" id="gar-st"></p><div class="row"><button id="gar-x">ลบภาพตรา</button></div>
+  <div class="row"><button class="pri" id="s-save">บันทึกการตั้งค่า</button></div>
+ </div>
+</section>
+</main>
+
+<div id="sheet"></div>
+<script>
+var FORMS=["หนังสือภายนอก","หนังสือภายใน (บันทึกข้อความ)","หนังสือประทับตรา","คำสั่ง","ประกาศ","รายงานการประชุม"];
+var K="govdoc_v1",KK="govdoc_key",KM="govdoc_model",KMODE="govdoc_mode",KAI="govdoc_ai",KAU="govdoc_aiurl",KPV="govdoc_prov",KG="govdoc_gkey",KGM="govdoc_gmodel",KCU="govdoc_curl",KCC="govdoc_ccode",KGR="govdoc_garuda",KMASK="govdoc_mask",KMW="govdoc_maskw",KNUM="govdoc_num",KD="govdoc_draft",KDK="govdoc_draftkeep";
+var S={set:{},rules:[]},lastDraft="",recSeen={},recDoc=0,recKey="";
+var ELC={};function $(i){var e=ELC[i];if(e&&e.isConnected!==false)return e;e=document.getElementById(i);if(e)ELC[i]=e;return e}
+var MEMSEC=typeof MEMSEC!=="undefined"?MEMSEC:{};function lsGet(k){if(typeof MEMSEC!=="undefined"&&MEMSEC[k])return MEMSEC[k];try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function load(){try{var j=lsGet(K);if(j){var o=JSON.parse(j);if(o&&typeof o==="object"&&!Array.isArray(o))S=o}}catch(e){}if(!S||typeof S!=="object")S={};if(!S.set||typeof S.set!=="object"||Array.isArray(S.set))S.set={};if(!Array.isArray(S.rules))S.rules=[];S.rules=S.rules.filter(function(r){return r&&typeof r==="object"&&typeof r.text==="string"});if(S.manual&&typeof S.manual==="object"){if(!Array.isArray(S.manual.chunks))S.manual.chunks=[];S.manual.chunks=S.manual.chunks.filter(function(c){return c&&typeof c.text==="string"})}else if(S.manual)S.manual=null}
+var LS_QUOTA=5000000,_lsUsedCache=null,_lsUsedAt=0;
+function lsUsedChars(){var now=Date.now();if(_lsUsedCache!==null&&now-_lsUsedAt<3000)return _lsUsedCache;var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||"").length}}catch(e){}_lsUsedCache=n;_lsUsedAt=now;return n}
+function quotaInfo(newLen,replaceKey){var used=lsUsedChars();if(replaceKey){try{used-=(localStorage.getItem(replaceKey)||"").length}catch(e){}}var total=used+newLen;return{total:total,pct:Math.round(total/LS_QUOTA*100),kb:Math.round(total/1024)}}
+function quotaWarn(q){return q.pct>=95?" ⚠️ พื้นที่เก็บข้อมูลใกล้เต็มมาก ("+q.kb+" KB, ~"+q.pct+"% ของโควตาโดยประมาณ) กรุณาส่งออก JSON และลบคู่มือ/ภาพตราที่ไม่ใช้":q.pct>=80?" ⚠️ พื้นที่เก็บข้อมูลใช้ไป ~"+q.pct+"% ("+q.kb+" KB) ใกล้เต็มโควตา ควรส่งออก JSON สำรองไว้":""}
+function save(){var j=JSON.stringify(S),q=quotaInfo(j.length,K);if(!lsSet(K,j)){$("mst").textContent="บันทึกในเครื่องไม่ได้ (ข้อมูล "+Math.round(j.length/1024)+" KB) กรุณาส่งออก JSON เก็บไว้";return q}_lsUsedCache=null;var w=quotaWarn(q);if(w)$("mst").textContent=w.trim();return q}
+function opts(sel,all){sel.textContent="";if(all){var o=document.createElement("option");o.value="*";o.textContent="ทุกแบบหนังสือ";sel.appendChild(o)}FORMS.forEach(function(f){var o=document.createElement("option");o.value=f;o.textContent=f;sel.appendChild(o)})}
+opts($("form"));opts($("rform"),true);opts($("r2form"),true);
+$("nav").textContent="";$("nav").setAttribute("role","tablist");var tabs=[["draft","ร่างหนังสือ"],["rules","แนวปฏิบัติ"],["set","ตั้งค่า"]];
+tabs.forEach(function(t,i){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.setAttribute("aria-selected",i?"false":"true");if(!i)b.className="on";b.onclick=function(){tabs.forEach(function(x){$("t-"+x[0]).classList.toggle("hide",x[0]!==t[0])});[].forEach.call($("nav").children,function(c){c.classList.toggle("on",c===b);c.setAttribute("aria-selected",c===b?"true":"false")});if(t[0]==="rules")renderRules()};$("nav").appendChild(b)});
+
+var SK=[["org","s-org"],["addr","s-addr"],["code","s-code"],["sign","s-sign"],["note","s-note"],["owner","s-owner"],["tel","s-tel"],["fax","s-fax"],["mail","s-mail"],["contact","s-contact"],["refs","s-refs"]];
+function fillSet(){SK.forEach(function(p){$(p[1]).value=S.set[p[0]]||""});$("s-mode").value=lsGet(KMODE)||"manual";$("s-ai").value=lsGet(KAI)||"claude";$("s-prov").value=lsGet(KPV)||"anthropic";$("s-gkey").value=lsGet(KG);$("s-gmodel").value=lsGet(KGM);$("s-curl").value=lsGet(KCU);$("s-ccode").value=lsGet(KCC);$("s-num").value=lsGet(KNUM)==="ar"?"ar":"th";var rem=false;try{rem=!!(localStorage.getItem(KK)||localStorage.getItem(KG)||localStorage.getItem(KCC))}catch(e){}$("s-rem").checked=rem;$("s-dk").checked=lsGet(KDK)==="1";$("s-mask").checked=lsGet(KMASK)!=="0";$("s-maskw").value=lsGet(KMW);$("s-aiurl").value=lsGet(KAU);$("s-key").value=lsGet(KK);$("s-model").value=lsGet(KM)}
+$("s-save").onclick=function(){SK.forEach(function(p){S.set[p[0]]=$(p[1]).value.trim()});save();setSecret(KK,$("s-key").value.trim());lsSet(KM,$("s-model").value.trim());lsSet(KMODE,$("s-mode").value);lsSet(KAI,$("s-ai").value);lsSet(KAU,$("s-aiurl").value.trim());lsSet(KPV,$("s-prov").value);setSecret(KG,$("s-gkey").value.trim());lsSet(KGM,$("s-gmodel").value.trim());lsSet(KCU,$("s-curl").value.trim());setSecret(KCC,$("s-ccode").value.trim());lsSet(KNUM,$("s-num").value);lsSet(KDK,$("s-dk").checked?"1":"0");lsSet(KMASK,$("s-mask").checked?"1":"0");lsSet(KMW,$("s-maskw").value);updAI();hint();onb();$("s-save").textContent="บันทึกแล้ว";setTimeout(function(){$("s-save").textContent="บันทึกการตั้งค่า"},1500)};
+
+function isApi(){var m=lsGet(KMODE);return m==="api"||m==="central"}
+var AIS={claude:["Claude","https://claude.ai/new"],chatgpt:["ChatGPT","https://chatgpt.com/"],gemini:["Gemini","https://gemini.google.com/app"],copilot:["Copilot","https://copilot.microsoft.com/"],other:["AI ที่เลือก",""]};
+function aiInfo(){var k=lsGet(KAI)||"claude";if(!AIS[k])k="claude";var u=AIS[k][1];if(k==="other"){u=lsGet(KAU);if(!/^https:\/\//.test(u))u=""}return {n:AIS[k][0],u:u}}
+var AIURL="";function updAI(){var a=aiInfo();AIURL=a.u||"";$("mopenb").textContent="คัดลอกและเปิด "+a.n;$("mopen").style.display=a.u?"block":"none"}
+function showMode(){var m=$("s-mode").value,pg=$("s-prov").value==="gemini";$("apibox").classList.toggle("hide",m!=="api");$("abox").classList.toggle("hide",pg);$("gbox").classList.toggle("hide",!pg);$("cbox").classList.toggle("hide",m!=="central");$("manbox").classList.toggle("hide",m!=="manual");$("s-aiurl").classList.toggle("hide",$("s-ai").value!=="other")}
+function hint(){var m=lsGet(KMODE),t;if(m==="api")t=lsGet(lsGet(KPV)==="gemini"?KG:KK)?"":"โหมด API: ไปแท็บตั้งค่าใส่ API key ก่อน";else if(m==="central")t=(lsGet(KCU)&&lsGet(KCC))?"":"โหมดระบบกลาง: ไปแท็บตั้งค่าใส่ URL และรหัสเข้าใช้งาน";else t="โหมดคัดลอกคำสั่ง (ไม่ต้องมี API key) เปลี่ยนวิธีได้ในแท็บตั้งค่า";$("gst").textContent=t}
+function cp(txt,btn){btn.dataset.t=btn.dataset.t||btn.textContent;var done=function(){btn.textContent="คัดลอกแล้ว";setTimeout(function(){btn.textContent=btn.dataset.t},1500)};var fb=function(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,txt.length);try{document.execCommand("copy");done()}catch(e){}ta.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()}
+var aiCut=false;
+async function callAI(prompt,max,onRetry){var p=maskP(prompt),n=0,res;aiCut=false;
+ for(;;){try{res=await callAI0(p,max);break}catch(e){
+  var c=e&&e.code,tr=c===429||c===500||c===502||c===503||c===504||c===529||(!c&&e&&e.name!=="AbortError");
+  if(!tr||n>=2)throw e;n++;if(onRetry)onRetry(n);await new Promise(function(r){setTimeout(r,1500*n)})}}
+ return unmask(res)}
+async function callAI0(prompt,max){
+ var m=lsGet(KMODE);
+ if(m==="central"){var u=lsGet(KCU),c=lsGet(KCC);if(!u||!c)throw {code:"nokey"};if(!okUrl(u))throw {code:"badurl"};
+  var r=await tfetch(u,{method:"POST",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",cache:"no-store",headers:{"content-type":"application/json","authorization":"Bearer "+c},body:JSON.stringify({prompt:prompt,max:max||3000})});
+  var j=await r.json().catch(function(){return {}});
+  if(!r.ok)throw {code:r.status,msg:j.error};
+  return j.text||""}
+ if(lsGet(KPV)==="gemini"){var g=lsGet(KG);if(!g)throw {code:"nokey"};
+  var r2=await tfetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(lsGet(KGM)||"gemini-2.5-flash")+":generateContent",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{"content-type":"application/json","x-goog-api-key":g},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:Math.min((max||3000)*3,8192)}})});
+  var j2=await r2.json().catch(function(){return {}});
+  if(!r2.ok)throw {code:r2.status,msg:j2.error&&j2.error.message};
+  var cd=(j2.candidates||[])[0];if(cd&&cd.finishReason==="MAX_TOKENS")aiCut=true;return ((cd&&cd.content&&cd.content.parts)||[]).map(function(x){return x.text||""}).join("")}
+ return callAnthropic(prompt,max)
+}
+async function callAnthropic(prompt,max){
+ var key=lsGet(KK);if(!key)throw {code:"nokey"};
+ var r=await tfetch("https://api.anthropic.com/v1/messages",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:lsGet(KM)||"claude-sonnet-5-5",max_tokens:max||3000,messages:[{role:"user",content:prompt}]})});
+ var j=await r.json().catch(function(){return {}});
+ if(!r.ok)throw {code:r.status,msg:j&&j.error&&j.error.message};
+ if(j.stop_reason==="max_tokens")aiCut=true;
+ return (j.content||[]).map(function(c){return c.text||""}).join("")
+}
+function errMsg(e){
+ if(e&&e.name==="AbortError")return "AI ตอบช้าเกินไป (เกิน 90 วินาที) ลองใหม่อีกครั้ง";
+ if(e&&e.code==="badurl")return "URL ระบบกลางต้องขึ้นต้นด้วย https:// และต้องไม่ฝังชื่อผู้ใช้/รหัสผ่าน";
+ if(e&&e.code==="nokey")return "กรุณาตั้งค่าการเชื่อมต่อ AI ในแท็บตั้งค่าก่อน";
+ if(e&&(e.code===401||e.code===403))return lsGet(KMODE)==="central"?"รหัสเข้าใช้งานไม่ถูกต้อง":"API key ไม่ถูกต้องหรือหมดอายุ";
+ if(e&&e.code===429)return "ใช้งานถี่เกินไป รอสักครู่";
+ if(e&&e.code)return "เรียก AI ไม่สำเร็จ ("+e.code+"): "+(e.msg||"");
+ return "เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"
+}
+function orgInfo(){var a=S.set;return JSON.stringify({org:a.org||"",addr:a.addr||"",code:a.code||"",sign:a.sign||"",note:a.note||""})}
+function bgs(t){var s={},c=String(t||"").replace(/[\s\[\]{}()（）.,:;"'“”‘’\-–—\/\\0-9๐-๙]/g,""),i;for(i=0;i<c.length-1;i++)s[c.substr(i,2)]=1;return s}
+function pick(form,ctx){var cs=ctx?bgs(ctx):null;
+ return S.rules.filter(function(r){return r.on&&(r.form==="*"||r.form===form)}).map(function(r){var sc=0;if(cs){var rb=bgs(r.text+" "+(r.why||"")),k,n=0;for(k in rb){n++;if(cs[k])sc++}sc=n?Math.round(sc*100/n):0}return {r:r,sc:sc}})
+  .sort(function(a,b){return (b.r.pin?1:0)-(a.r.pin?1:0)||b.sc-a.sc||(b.r.used||0)-(a.r.used||0)||b.r.ts-a.r.ts}).slice(0,8).map(function(x){return x.r})}
+
+$("gen").onclick=async function(){
+ var form=$("form").value,subj=$("subj").value.trim(),goal=$("goal").value.trim();curForm=form;AUD={ts:Date.now(),form:form,subj:subj,nr:[]};[].forEach.call(document.querySelectorAll(".ckb"),function(c){c.checked=false});$("docst").value="ร่างใหม่";
+ if(!subj||!goal){$("gst").textContent="กรุณากรอกเรื่องและวัตถุประสงค์";return}
+ var rs=pick(form,subj+" "+goal);
+ var pf=preflight(form,subj+" "+goal,rs);if(pf.block.length){$("gst").textContent="⛔ บล็อกการร่าง: "+pf.block.join(" | ")+" — แก้/ปิดกฎนั้นก่อน";return}
+ var l2txt=pf.rel.map(function(c){return "["+c.title+"] "+c.text}).join("\n")||"(ไม่มีส่วนคู่มือที่เกี่ยวข้อง)";
+ var rt=rs.map(function(r,i){return (i+1)+". ["+(r.scope==="org"?"หน่วยงาน":"ผู้ใช้")+"] "+r.text+(r.why?" (เหตุผล: "+r.why+")":"")}).join("\n")||"(ไม่มี)";
+ var p="คุณคือผู้ช่วยร่างหนังสือราชการไทย ร่างเป็นภาษาราชการตามแบบ \""+form+"\" ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ ใส่องค์ประกอบครบตามแบบ (เช่น ที่ ส่วนราชการ วันที่ เรื่อง เรียน อ้างถึง สิ่งที่ส่งมาด้วย เนื้อความ คำลงท้าย ผู้ลงนาม) ใช้ [ ] แทนข้อมูลที่ไม่ทราบ ห้ามแต่งข้อเท็จจริง เลขมาตรา หรือเลขที่หนังสืออ้างอิงเอง รูปแบบบรรทัด: ส่วนหัวแต่ละรายการแยกบรรทัดและขึ้นต้นด้วยคำว่า ที่ / ส่วนราชการ / วันที่ / เรื่อง / เรียน / อ้างถึง / สิ่งที่ส่งมาด้วย (เฉพาะที่มี) เนื้อความหนึ่งย่อหน้าต่อหนึ่งบรรทัด ไม่ใช้ markdown ท้ายหนังสือให้จบที่ชื่อผู้ลงนาม (ในวงเล็บ) และตำแหน่งเท่านั้น ไม่ต้องใส่ส่วนราชการเจ้าของเรื่อง โทรศัพท์ โทรสาร หรืออีเมล เพราะโปรแกรมจะเติมให้"+(FHINT[form]?" รูปแบบเฉพาะแบบนี้: "+FHINT[form]:"")+"\n\nข้อมูลหน่วยงาน: "+orgInfo()+"\n"+refTxt()+"\nเรื่อง: "+subj+"\nเรียน: "+$("to").value+"\nอ้างถึง/สิ่งที่ส่งมาด้วย: "+$("ref").value+"\nวัตถุประสงค์: "+goal+"\n\nลำดับความสำคัญ: ชั้นที่ 1 ระเบียบสารบรรณ (ล็อก ห้ามขัด) > ชั้นที่ 2 คู่มือ PDF (อ้างอิงก่อนร่าง ถ้าขัดชั้นที่ 1 ให้ยึดชั้นที่ 1) > ชั้นที่ 3 กฎหน่วยงาน (ถ้าขัดชั้นที่ 1 ให้ข้ามและเตือน ถ้าขัดชั้นที่ 2 ให้เสนอทางเลือกตามคู่มือ)\nคู่มือชั้นที่ 2 ที่เกี่ยวข้อง:\n"+l2txt+"\n\nแนวปฏิบัติที่ผู้ใช้บันทึกไว้ (ทำตามได้ เว้นแต่ขัดกับระเบียบสารบรรณหรือกฎหมาย ถ้าขัดให้ข้ามและเตือน):\n"+rt+"\n\nส่งเฉพาะตัวหนังสือ จบด้วยบรรทัดสุดท้ายรูปแบบ \"ใช้แนวปฏิบัติข้อ: 1,3\" (หรือ \"ใช้แนวปฏิบัติข้อ: -\") และถ้ามีข้อใดขัดระเบียบให้เพิ่มบรรทัด \"คำเตือน: ...\"";
+ if(!isApi()){curRs=rs;var mpp=maskP(p);$("mprompt").value=mpp;try{navigator.clipboard.writeText(mpp).then(function(){$("gst").textContent="คัดลอกคำสั่งให้แล้ว ไปวางในแชต AI ที่เลือกได้เลย (หรือกดคัดลอกอีกครั้งด้านล่าง)"},function(){})}catch(e){}$("mnote").textContent=/\{\{/.test(mpp)?'ปิดบังข้อมูลในคำสั่งแล้ว (เช่น {{ID1}}) ระบบจะคืนค่าให้เมื่อกด "ใช้ร่างนี้"':"";$("mpaste").value="";$("manc").classList.remove("hide");$("gst").textContent="คัดลอกคำสั่งด้านล่างไปวางในแชต AI ที่เลือก";$("manc").scrollIntoView();return}
+ $("gen").disabled=true;$("gst").textContent="กำลังร่าง...";
+ try{
+  var t=await callAI(p,3000,function(n){$("gst").textContent="เชื่อมต่อไม่เสถียร กำลังลองใหม่ ("+n+"/2)..."});
+  var m=t.match(/ใช้แนวปฏิบัติข้อ:\s*([-\d,\s]*)\s*$/m),u="ไม่ได้ใช้แนวปฏิบัติ";
+  if(m){t=t.replace(m[0],"").trim();var ids=(m[1].match(/\d+/g)||[]).map(function(n){return rs[n-1]}).filter(Boolean);
+   ids.forEach(function(x){x.used=(x.used||0)+1});save();
+   if(ids.length)u="AI ระบุว่าใช้แนวปฏิบัติ (ไม่ใช่การยืนยันว่าทำตามจริง): "+ids.map(function(x){return x.text}).join(" | ")}
+  $("out").value=t;lastDraft=t;recSeen={};recDoc=0;recKey="";$("used").textContent=u;$("outc").classList.remove("hide");$("gst").textContent=aiCut?"ร่างอาจถูกตัดกลางคัน เพราะยาวเกินที่กำหนด ตรวจท้ายร่างให้ครบก่อนใช้ (ลองย่อวัตถุประสงค์ หรือแบ่งเป็นหลายฉบับ)":"";
+ }catch(e){$("gst").textContent=errMsg(e)}
+ $("gen").disabled=false
+};
+var curRs=[],rPrompt="";
+function applyDraft(t,rs){t=unmask(t);var m=t.match(/ใช้แนวปฏิบัติข้อ:\s*([-\d,\s]*)\s*$/m),u="ไม่ได้ใช้แนวปฏิบัติ";if(m){t=t.replace(m[0],"").trim();var ids=(m[1].match(/\d+/g)||[]).map(function(n){return rs[n-1]}).filter(Boolean);ids.forEach(function(x){x.used=(x.used||0)+1});save();if(ids.length)u="AI ระบุว่าใช้แนวปฏิบัติ (ไม่ใช่การยืนยันว่าทำตามจริง): "+ids.map(function(x){return x.text}).join(" | ")}$("out").value=t;lastDraft=t;recSeen={};recDoc=0;recKey="";$("used").textContent=u;$("outc").classList.remove("hide");try{postBadge()}catch(e){}}
+$("muse").onclick=function(){var t=$("mpaste").value.trim();if(!t){$("gst").textContent="กรุณาวางคำตอบจาก AI ก่อน";return}applyDraft(t,curRs);$("gst").textContent="";$("outc").scrollIntoView()};
+$("mcopy").onclick=function(){cp($("mprompt").value,$("mcopy"))};
+$("mopen").onclick=function(){cp($("mprompt").value,$("mopenb"));if(AIURL)window.open(AIURL,"_blank","noopener")};
+$("mclip").onclick=async function(){try{$("mpaste").value=await navigator.clipboard.readText()}catch(e){$("gst").textContent="วางอัตโนมัติไม่ได้ กดค้างที่ช่องแล้วเลือกวาง"}};
+$("rcopy").onclick=function(){cp(maskP(rPrompt),$("rcopy"))};
+$("copy").onclick=async function(){try{await navigator.clipboard.writeText($("out").value);$("copy").textContent="คัดลอกแล้ว"}catch(e){$("out").select()}setTimeout(function(){$("copy").textContent="คัดลอก"},1500)};
+var KH="govdoc_hist";
+var SUGP="วิเคราะห์การแก้ไขร่างหนังสือราชการด้านล่าง (บรรทัดขึ้นต้น − คือก่อนแก้ ขึ้นต้น + คือหลังแก้) แล้วตอบ 2 บรรทัดเท่านั้น\nบรรทัดที่ 1 ขึ้นต้นว่า \"ประเภท:\" ตามด้วย ใช้ซ้ำได้ หรือ เฉพาะฉบับนี้ (เฉพาะฉบับนี้ คือการแก้ชื่อ วันที่ ตัวเลข ข้อเท็จจริง คำผิด หรือเนื้อหาเฉพาะเรื่องนี้)\nบรรทัดที่ 2 ขึ้นต้นว่า \"กฎ:\" ตามด้วยแนวปฏิบัติเดียวสั้นๆ ไม่เกิน 1 ประโยค ที่ใช้ซ้ำกับหนังสือฉบับอื่นได้ เน้นถ้อยคำหรือแนวการใช้ดุลพินิจ ห้ามใส่ชื่อบุคคล ข้อมูลเฉพาะเรื่อง ตัวเลข เลขมาตราหรือชื่อระเบียบ และห้ามเสนอกฎที่ขัดกับรูปแบบตามระเบียบงานสารบรรณ ถ้าประเภทคือเฉพาะฉบับนี้ ให้เขียนกฎว่า -\n\nการแก้ไข:\n";
+function hashS(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+function hasSens(t){if(/[0-9๐-๙][- ]?[0-9๐-๙]{4}[- ]?[0-9๐-๙]{5}[- ]?[0-9๐-๙]{2}[- ]?[0-9๐-๙]/.test(t)||/(^|[^0-9๐-๙])[0๐][- ]?[0-9๐-๙]{1,2}[- ]?[0-9๐-๙]{3,4}[- ]?[0-9๐-๙]{3,4}/.test(t)||/[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(t))return true;
+ return (lsGet(KMW)||"").split(/\n/).some(function(w){w=w.trim();return w&&t.indexOf(w)>=0})}
+function editPairs(a,b){var o=ldiff(a,b),P=[],i=0,j,d,n;
+ while(i<o.length){if(o[i][0]===0){i++;continue}
+  d=[];n=[];while(i<o.length&&o[i][0]!==0){(o[i][0]<0?d:n).push(o[i][1]);i++}
+  for(j=0;j<Math.max(d.length,n.length);j++){var p=[(d[j]||"").trim(),(n[j]||"").trim()];if(p[0]||p[1])P.push(p)}}
+ return P}
+function pairKey(p){return hashS(p[0]+"\u0001"+p[1])}
+function histLoad(){var H=null;try{H=JSON.parse(lsGet(KH))}catch(e){}if(!H||typeof H!=="object")H={};if(!Array.isArray(H.log))H.log=[];if(!H.rep||typeof H.rep!=="object")H.rep={};return H}
+function histSave(H){lsSet(KH,JSON.stringify(H))}
+function recordEdit(){var a=lastDraft,b=$("out").value;if(!a||a===b)return;var key=hashS(a+"\u0001"+b);if(key===recKey)return;recKey=key;
+ var pr=editPairs(a,b);if(!pr.length)return;var H=histLoad(),ad=0,de=0,now=Date.now();
+ if(!recDoc)recDoc=now;
+ pr.forEach(function(p){if(p[0])de++;if(p[1])ad++;var h=pairKey(p);if(recSeen[h])return;recSeen[h]=1;
+  var r=H.rep[h]||(H.rep[h]={n:0,ts:0});r.n++;r.ts=now;
+  if(r.n>=2&&!r.ex&&!hasSens(p[0]+" "+p[1]))r.ex=[p[0].slice(0,100),p[1].slice(0,100)]});
+ var cur=null;H.log.forEach(function(x){if(x.id===recDoc)cur=x});
+ if(cur){cur.add=ad;cur.del=de;cur.ts=now}else H.log.unshift({id:recDoc,ts:now,form:curForm||$("form").value,add:ad,del:de});
+ H.log=H.log.slice(0,20);
+ var ks=Object.keys(H.rep);if(ks.length>200){ks.sort(function(x,y){return H.rep[y].ts-H.rep[x].ts});ks.slice(200).forEach(function(k){delete H.rep[k]})}
+ histSave(H);renderHist()}
+function renderHist(){var P=$("hlist");if(!P)return;P.textContent="";var H=histLoad();
+ function line(t,c){var d=document.createElement("div");if(c)d.className=c;d.textContent=t;d.style.margin="4px 0";P.appendChild(d)}
+ if(!H.log.length){line("ยังไม่มีประวัติ จะเริ่มบันทึกเมื่อคุณแก้ร่างแล้วส่งออก หรือกด \"แก้แล้ว → เสนอเป็นแนวปฏิบัติ\"","mut");return}
+ var rs=Object.keys(H.rep).map(function(k){return H.rep[k]}).filter(function(r){return r.n>=2&&r.ex}).sort(function(x,y){return y.n-x.n}).slice(0,10);
+ if(rs.length){line("การแก้ที่ซ้ำกัน (น่าจะเป็นแนวปฏิบัติ)","mut");rs.forEach(function(r){line("“"+(r.ex[0]||"(ไม่มีบรรทัดเดิม)")+"” → “"+(r.ex[1]||"(ลบบรรทัด)")+"” · แก้ซ้ำ "+r.n+" ฉบับ")})}
+ line("ล่าสุด","mut");H.log.forEach(function(x){line(new Date(x.ts).toLocaleDateString("th-TH")+" · "+x.form+" · แก้ +"+x.add+" −"+x.del+" บรรทัด")})}
+$("hclr").onclick=function(){var b=$("hclr");if(b.dataset.s){lsSet(KH,"");delete b.dataset.s;b.textContent="ล้างประวัติ";renderHist()}else{b.dataset.s=1;b.textContent="ยืนยันล้าง?"}};
+function diffText(a,b){return ldiff(a,b).filter(function(x){return x[0]!==0&&x[1].trim()}).slice(0,40).map(function(x){return (x[0]<0?"− ":"+ ")+x[1]}).join("\n")}
+function showRDiff(a,b){var P=$("rdiff");P.textContent="";var o=ldiff(a,b).filter(function(x){return x[0]!==0&&x[1].trim()}),h=document.createElement("div");h.className="mut";h.textContent="สิ่งที่คุณแก้ (กฎจะสรุปจากส่วนนี้)";P.appendChild(h);
+ o.slice(0,12).forEach(function(x){var d=document.createElement("div");d.className=x[0]<0?"df-del":"df-add";d.textContent=(x[0]<0?"− ":"+ ")+x[1];P.appendChild(d)});
+ if(o.length>12){var m=document.createElement("div");m.className="mut";m.textContent="… และอีก "+(o.length-12)+" บรรทัด";P.appendChild(m)}P.classList.remove("hide")}
+function parseSug(t){var k="",r=t,m=t.match(/ประเภท\s*[:：]\s*(.+)/),g=t.match(/(^|\n)\s*กฎ\s*[:：]\s*([^\n]*)/);
+ if(m)k=m[1].indexOf("เฉพาะ")>=0?"one":(m[1].indexOf("ใช้ซ้ำ")>=0?"re":"");
+ if(g)r=g[2].trim();else if(m)r=t.replace(m[0],"").trim();
+ if(/^[-–—]*$/.test(r))r="";return {k:k,r:r}}
+function applySug(t){var p=parseSug(t);$("rtext").value=p.r;$("rgen").checked=(p.k==="re"&&p.r!=="");
+ $("rst").textContent=p.k==="one"?"AI ประเมินว่าเป็นการแก้เฉพาะฉบับนี้ จึงไม่แนะนำให้บันทึกเป็นกฎ (ถ้าเห็นว่าใช้ซ้ำได้จริง พิมพ์กฎเอง แล้วติ๊ก \"ใช้ซ้ำได้\")":p.k==="re"?"AI ประเมินว่าใช้ซ้ำได้ ตรวจกฎและกรอกเหตุผลก่อนบันทึก":"ตรวจกฎและกรอกเหตุผลก่อนบันทึก"}
+$("rtext").onchange=function(){var v=$("rtext").value;if(/(^|\n)\s*(ประเภท|กฎ)\s*[:：]/.test(v))applySug(v)};
+$("sug").onclick=async function(){
+ var now=$("out").value;$("rform").value=$("form").value;$("rgen").checked=false;$("rwhy").value="";$("rst").textContent="";
+ if(now===lastDraft){$("rdiff").classList.add("hide");$("rulec").classList.remove("hide");$("rtext").placeholder="ยังไม่มีการแก้ไข พิมพ์กฎเองได้";return}
+ var H=histLoad(),hit=0;editPairs(lastDraft,now).forEach(function(p){var r=H.rep[pairKey(p)];if(r&&r.n>hit)hit=r.n});
+ var note=hit>=1?" พบการแก้แบบเดียวกันนี้แล้ว "+hit+" ฉบับก่อนหน้า น่าจะเป็นแนวปฏิบัติจริง":"";
+ showRDiff(lastDraft,now);recordEdit();
+ var prm=SUGP+diffText(lastDraft,now);
+ if(!isApi()){rPrompt=prm;$("rman").classList.remove("hide");$("rulec").classList.remove("hide");$("rtext").placeholder="วางคำตอบที่ AI สรุป (ประเภท/กฎ) หรือพิมพ์กฎเอง";$("rst").textContent=note.trim();return}
+ $("sug").disabled=true;
+ try{applySug(await callAI(prm,400));$("rst").textContent+=note}catch(e){$("rst").textContent=errMsg(e)}
+ $("rulec").classList.remove("hide");$("sug").disabled=false
+};
+$("rsave").onclick=function(){
+ var raw0=$("rtext").value.trim();if(l1CheckText(raw0).length){$("rst").textContent="⛔ บล็อก: กฎนี้ขัดชั้นที่ 1 — "+l1CheckText(raw0).join(" · ");return}var raw=raw0,pz=/(^|\n)\s*(ประเภท|กฎ)\s*[:：]/.test(raw)?parseSug(raw):null;if(pz){raw=pz.r;$("rtext").value=raw;if(pz.k==="re")$("rgen").checked=true}
+ var t=unmask(raw);if(!t){$("rst").textContent="กรุณากรอกกฎ";return}
+ if(!$("rgen").checked){$("rst").textContent="ติ๊ก \"ใช้ซ้ำได้กับหนังสือฉบับอื่น\" ก่อนบันทึก ถ้าเป็นการแก้เฉพาะฉบับนี้ ไม่ควรบันทึกเป็นกฎ";return}
+ if(!$("rwhy").value.trim()){$("rst").textContent="กรุณากรอกเหตุผลสั้นๆ ว่าทำไมจึงแก้แบบนี้";return}
+ var f=$("rform").value;
+ if(S.rules.some(function(r){return r.on&&(r.form===f||r.form==="*")&&r.text===t})){$("rst").textContent="มีแนวปฏิบัติเดียวกันแล้ว";return}
+ S.rules.push({id:String(Date.now()),text:t,why:$("rwhy").value.trim(),scope:$("rscope").value,form:f,on:true,pin:false,used:0,ts:Date.now()});
+ if(AUD)AUD.nr.push(t+($("rwhy").value.trim()?" (เหตุผล: "+$("rwhy").value.trim()+")":""));save();$("rst").textContent="บันทึกแล้ว (ตรวจว่ากฎไม่ขัดกับกฎเดิมในแท็บแนวปฏิบัติ)";$("rtext").value="";$("rwhy").value="";$("rgen").checked=false;$("rdiff").classList.add("hide")
+};
+function renderRules(){try{renderHist()}catch(e){}
+ var L=$("rlist");L.textContent="";
+ if(!S.rules.length){L.innerHTML="<p class='mut'>ยังไม่มีแนวปฏิบัติ</p>";return}
+ S.rules.forEach(function(r){
+  var d=document.createElement("div");d.className="rule";
+  var c=document.createElement("input");c.type="checkbox";c.checked=r.on;c.onchange=function(){r.on=c.checked;save()};
+  var b=document.createElement("div");b.style.flex="1";
+  var t=document.createElement("div");t.textContent=r.text;
+  var m=document.createElement("div");m.className="mut";
+  m.textContent=(r.scope==="org"?"หน่วยงาน (ในเครื่องนี้)":"ผู้ใช้")+" · "+(r.form==="*"?"ทุกแบบ":r.form)+" · ใช้แล้ว "+(r.used||0)+" ครั้ง"+(r.why?" · เหตุผล: "+r.why:"");
+  b.appendChild(t);b.appendChild(m);
+  var p=document.createElement("button");p.textContent=r.pin?"★":"☆";p.onclick=function(){r.pin=!r.pin;save();renderRules()};
+  var x=document.createElement("button");x.textContent="ลบ";x.onclick=function(){if(x.dataset.s){S.rules=S.rules.filter(function(q){return q!==r});save();renderRules()}else{x.dataset.s=1;x.textContent="ยืนยัน?"}};
+  var v=document.createElement("button");v.textContent="ตัวอย่าง";var pv=document.createElement("div");pv.className="mut hide";pv.style.cssText="margin-top:6px;border-left:3px solid var(--ac);padding-left:8px";
+  v.onclick=function(){var f=r.form==="*"?(curForm||$("form").value):r.form,ps=pick(f),i=ps.indexOf(r);pv.textContent="ข้อความที่จะส่งให้ AI ในคำสั่ง: ["+(r.scope==="org"?"หน่วยงาน":"ผู้ใช้")+"] "+r.text+(r.why?" (เหตุผล: "+r.why+")":"")+" — "+(!r.on?"กฎนี้ปิดอยู่ จะไม่ถูกส่ง":i>=0?"จะถูกส่งเมื่อร่างแบบ \""+f+"\" (ลำดับที่ "+(i+1)+" จาก "+ps.length+")":"อาจไม่ถูกส่ง เพราะมีกฎเกิน 8 ข้อ โปรแกรมเลือกข้อที่ตรงกับเรื่องที่ร่างก่อน ลองปักหมุดข้อนี้เพื่อให้ถูกส่งเสมอ หรือลบกฎที่ซ้ำ")+" AI อาจไม่ทำตามเสมอไป ต้องตรวจร่างเอง";pv.classList.toggle("hide")};
+  b.appendChild(pv);d.appendChild(c);d.appendChild(b);d.appendChild(v);d.appendChild(p);d.appendChild(x);L.appendChild(d)
+ })
+}
+$("r2save").onclick=function(){var t0=$("r2text").value.trim();if(l1CheckText(t0).length){$("r2st").textContent="⛔ บล็อก: กฎนี้ขัดชั้นที่ 1 — "+l1CheckText(t0).join(" · ");return}var t=t0;if(!t){$("r2st").textContent="กรุณากรอกกฎ";return}var f=$("r2form").value;if(S.rules.some(function(r){return r.on&&(r.form===f||r.form==="*")&&r.text===t})){$("r2st").textContent="มีแนวปฏิบัติเดียวกันแล้ว";return}S.rules.push({id:String(Date.now()),text:t,why:$("r2why").value.trim(),scope:$("r2scope").value,form:f,on:true,pin:false,used:0,ts:Date.now()});save();$("r2text").value="";$("r2why").value="";$("r2st").textContent="บันทึกแล้ว";renderRules()};
+var SHEETCSS=".sp{font-family:'TH SarabunPSK','TH Sarabun New','Sarabun',serif;font-size:16pt;line-height:1.0;color:#000;background:#fff}.sp p{margin:6pt 0 0;padding:0}.sp p.b0{margin:0}.sp table{width:16cm;border-collapse:collapse}.sp td{vertical-align:top;padding:0}.sp .ind{text-indent:2.5cm}.sp .c{text-align:center}";
+var stl=document.getElementById("sheetcss");if(!stl){stl=document.createElement("style");stl.id="sheetcss";document.head.appendChild(stl)}stl.textContent=SHEETCSS;
+var curForm="",MON="มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม";
+var DATE=new RegExp("^(วันที่\\s*)?[๐-๙\\d]{1,2}\\s+("+MON+")\\s+[๐-๙\\d]{4}$");
+var CLOSE=/^(ขอแสดงความนับถือ|ด้วยความเคารพอย่างยิ่ง|ขอบคุณ|ขอแสดงความขอบคุณ)/;
+var NOTE="แบบหนังสือนี้ยังไม่รองรับการพิมพ์ตามแบบสารบรรณ (รองรับหนังสือภายนอกและบันทึกข้อความ) ใช้ปุ่มคัดลอกไปจัดหน้าเอง";
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function gar(h,w){var im=lsGet(KGR);return (im&&!w)?'<img src="'+im+'" style="height:'+h+'cm" height="'+Math.round(h*37.8)+'">':'<div style="height:'+h+'cm">&nbsp;</div>'}
+function blank(n){var x="";for(var i=0;i<n;i++)x+='<p class="b0">&nbsp;</p>';return x}
+function parse(t){var r={no:"",org:[],date:"",sub:"",to:"",ref:[],enc:[],body:[],close:"",tail:[]},cl=false,pre=true;
+ t.split(/\n/).forEach(function(x){var l=x.trim();if(!l||/^คำเตือน\s*:/.test(l))return;
+  if(cl){r.tail.push(l);return}
+  if(/^ที่\s/.test(l)&&!r.no)r.no=l.replace(/^ที่\s*/,"");
+  else if(/^ส่วนราชการ\s/.test(l))r.org.push(l.replace(/^ส่วนราชการ\s*/,""));
+  else if(DATE.test(l)||/^วันที่\s/.test(l))r.date=l.replace(/^วันที่\s*/,"");
+  else if(/^เรื่อง\s/.test(l)){r.sub=l.replace(/^เรื่อง\s*/,"");pre=false}
+  else if(/^เรียน\s/.test(l)){r.to=l.replace(/^เรียน\s*/,"");pre=false}
+  else if(/^อ้างถึง\s/.test(l)){r.ref.push(l.replace(/^อ้างถึง\s*/,""));pre=false}
+  else if(/^สิ่งที่ส่งมาด้วย\s/.test(l)){r.enc.push(l.replace(/^สิ่งที่ส่งมาด้วย\s*/,""));pre=false}
+  else if(CLOSE.test(l)){r.close=l;cl=true}
+  else if(pre)r.org.push(l);
+  else r.body.push(l)});
+ if(!r.close){for(var k=r.body.length-1;k>=Math.max(0,r.body.length-3);k--){if(/^[(\[]/.test(r.body[k])){r.tail=r.body.slice(k);r.body=r.body.slice(0,k);break}}}
+ return r}
+function mid(r){var h="";if(r.to)h+='<p>เรียน '+esc(r.to)+'</p>';r.ref.forEach(function(x){h+='<p>อ้างถึง '+esc(x)+'</p>'});r.enc.forEach(function(x){h+='<p>สิ่งที่ส่งมาด้วย '+esc(x)+'</p>'});r.body.forEach(function(x){h+='<p class="ind">'+esc(x)+'</p>'});return h}
+function ownerLines(){var a=S.set,o=[];if(a.owner)o.push(a.owner);if(a.tel)o.push("โทร. "+a.tel);if(a.fax)o.push("โทรสาร "+a.fax);if(a.mail)o.push("ไปรษณีย์อิเล็กทรอนิกส์ "+a.mail);if(a.contact)o.push("ผู้ประสานงาน "+a.contact);return o}
+function tailHtml(r,x){var h='<table><tr><td style="width:8cm"></td><td style="width:8cm" class="c">';if(r.close)h+='<p style="margin-top:12pt">'+esc(r.close)+'</p>';h+=blank(3)+(r.tail[0]?'<p class="b0">'+esc(r.tail[0])+'</p>':'')+(r.tail[1]?'<p class="b0">'+esc(r.tail[1])+'</p>':'')+'</td></tr></table>';var rest=r.tail.slice(2);if(!rest.length&&x)rest=ownerLines();if(rest.length){h+=blank(3);rest.forEach(function(x){h+='<p class="b0">'+esc(x)+'</p>'})}return h}
+function ext(t,w){var r=parse(t);
+ var h='<div class="sp"><div class="c">'+gar(3,w)+'</div><table><tr><td style="width:8cm">'+(r.no?'<p class="b0">ที่ '+esc(r.no)+'</p>':'')+'</td><td style="width:8cm" class="c">'+r.org.map(function(x){return '<p class="b0">'+esc(x)+'</p>'}).join("")+(r.date?'<p>'+esc(r.date)+'</p>':'')+'</td></tr></table>';
+ if(r.sub)h+='<p>เรื่อง '+esc(r.sub)+'</p>';
+ return h+mid(r)+tailHtml(r,1)+'</div>'}
+function memo(t,w){var r=parse(t);
+ var lab=function(l){return '<td style="white-space:nowrap"><b style="font-size:20pt">'+l+'</b>&nbsp;</td>'},dot='border-bottom:1px dotted #000;';
+ var h='<div class="sp"><table><tr><td style="width:3cm">'+gar(1.5,w)+'</td><td class="c" style="font-size:29pt;font-weight:bold;line-height:35pt">บันทึกข้อความ</td><td style="width:3cm"></td></tr></table>';
+ h+='<table><tr>'+lab("ส่วนราชการ")+'<td style="'+dot+'width:100%">'+esc(r.org.join(" "))+'</td></tr></table>';
+ h+='<table><tr>'+lab("ที่")+'<td style="'+dot+'width:7cm">'+esc(r.no)+'</td><td style="white-space:nowrap">&nbsp;<b style="font-size:20pt">วันที่</b>&nbsp;</td><td style="'+dot+'">'+esc(r.date)+'</td></tr></table>';
+ h+='<table><tr>'+lab("เรื่อง")+'<td style="'+dot+'width:100%">'+esc(r.sub)+'</td></tr></table>';
+ return h+mid(r)+tailHtml(r)+'</div>'}
+function doc2(t,f,w){var r=parse(t);
+ var h='<div class="sp">';
+ if(f==="คำสั่ง"||f==="ประกาศ")h+='<div class="c">'+gar(3,w)+'</div>';
+ h+='<p class="c" style="font-weight:bold">'+esc(f)+'</p>';
+ r.org.forEach(function(x){h+='<p class="c b0">'+esc(x)+'</p>'});
+ if(r.no)h+='<p class="c b0">ที่ '+esc(r.no)+'</p>';
+ if(r.sub)h+='<p class="c">'+esc(r.sub)+'</p>';
+ if(r.date)h+='<p class="c">'+esc(r.date)+'</p>';
+ return h+mid(r)+tailHtml(r)+'</div>'}
+function thNum(h){return String(h).replace(/[0-9]/g,function(d){return "๐๑๒๓๔๕๖๗๘๙"[+d]})}
+function sheetHtml(w){var t=$("out").value,f=curForm||$("form").value,h;
+ if(f==="หนังสือภายนอก")h=ext(t,w);else if(f.indexOf("หนังสือภายใน")===0)h=memo(t,w);else if(FORMS.indexOf(f)>=0)h=doc2(t,f,w);else return "";
+ return lsGet(KNUM)!=="ar"?thNum(h):h}
+function setTheme(t){if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);lsSet("govdoc_theme",t);$("themeb").textContent="◐ "+({auto:"อัตโนมัติ",dark:"มืด",light:"สว่าง"})[t]}
+$("themeb").onclick=function(){var c=lsGet("govdoc_theme")||"auto";setTheme(c==="auto"?"dark":c==="dark"?"light":"auto")};
+setTheme(lsGet("govdoc_theme")||"auto");
+var IOSDEV=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function saveFile(parts,type,name){
+ var blob=new Blob(parts,{type:type});
+ function dl(){try{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000)}catch(e){return "บันทึกไฟล์ไม่สำเร็จ ลองใช้ปุ่มคัดลอกแทน"}
+  return "ดาวน์โหลดแล้ว: "+name+(IOSDEV?" ไฟล์อยู่ในแอป ไฟล์ (Files) > ดาวน์โหลด":" ไฟล์อยู่ในโฟลเดอร์ดาวน์โหลดของเบราว์เซอร์ (ถ้าอยากเลือกโฟลเดอร์เอง ให้เปิดตัวเลือก \"ถามก่อนบันทึก\" ในการตั้งค่าเบราว์เซอร์)")}
+ if(window.showSaveFilePicker){var ext=name.slice(name.lastIndexOf(".")),acc={};acc[type]=[ext];
+  return window.showSaveFilePicker({suggestedName:name,types:[{description:"ไฟล์ "+ext,accept:acc}]}).then(function(h){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})}).then(function(){return "บันทึกแล้ว: "+h.name+" ในโฟลเดอร์ที่คุณเลือก"})}).catch(function(e){return e&&e.name==="AbortError"?"ยกเลิกการบันทึก":dl()})}
+ try{var f=new File([blob],name,{type:type});if(navigator.canShare&&navigator.canShare({files:[f]})){
+  return navigator.share({files:[f]}).then(function(){return "ส่งไปตามตัวเลือกที่เลือกแล้ว (ถ้าเลือก \"บันทึกลงไฟล์\" ไฟล์อยู่ในโฟลเดอร์ที่คุณเลือก)"}).catch(function(e){return e&&e.name==="AbortError"?"ยกเลิกการบันทึก":dl()})}}catch(e){}
+ return Promise.resolve(dl())}
+function printMsg(){return IOSDEV?"เปิดหน้าตัวอย่างพิมพ์แล้ว: เลือกเครื่องพิมพ์ AirPrint ที่อยู่ Wi-Fi เดียวกัน หรือถ้าจะบันทึกเป็น PDF ให้ใช้สองนิ้วถ่างที่หน้าเอกสาร แล้วกดปุ่มแชร์ เลือก \"บันทึกลงไฟล์\"":"เปิดหน้าต่างพิมพ์แล้ว: เลือกเครื่องพิมพ์ที่เชื่อมต่ออยู่ (สาย USB เครือข่าย หรือไร้สาย) หรือเลือก \"บันทึกเป็น PDF\" แล้วเลือกโฟลเดอร์ปลายทาง"}
+$("prt").onclick=function(){guard(doPrint)};
+function doPrint(){var h=sheetHtml(false);if(!h){$("pst").textContent=NOTE;$("pfb").classList.add("hide");return}try{recordEdit()}catch(e){}
+ $("sheet").innerHTML=h;$("pst").textContent=printMsg();$("pfb").classList.remove("hide");
+ var fired=false,mk=function(){fired=true};
+ window.addEventListener("beforeprint",mk,{once:true});window.addEventListener("afterprint",mk,{once:true});
+ try{window.print()}catch(e){}
+ setTimeout(function(){window.removeEventListener("beforeprint",mk);window.removeEventListener("afterprint",mk);
+  if(!fired)$("pst").textContent="หากหน้าต่างพิมพ์ไม่ขึ้น (เช่น ใช้เป็นแอปที่ติดตั้งบนหน้าจอโฮมของ iPhone) ให้กดปุ่มด้านล่างเพื่อเปิดหน้าสำหรับพิมพ์ หรือเปิดไฟล์นี้ใน Safari แล้วลองใหม่ หรือใช้ดาวน์โหลด Word"},1500)}
+function openPrintPage(){var h=sheetHtml(false);if(!h){$("pst").textContent=NOTE;return}
+ var css=SHEETCSS+'@page{size:A4;margin:1.5cm 2cm 2cm 3cm}html,body{margin:0;background:#fff}.pg{width:16cm;margin:0 auto;padding:1.5cm 2cm 2cm 3cm}.bar{position:sticky;top:0;z-index:5;background:#1E5BFF;color:#fff;padding:10px 12px;font:16px/1.4 sans-serif}.bar button{font:600 16px sans-serif;padding:8px 14px;margin-right:10px;border:0;border-radius:8px;background:#fff;color:#1E5BFF}@media print{.bar{display:none}.pg{padding:0;margin:0}}';
+ var d='<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>หนังสือราชการ</title><style>'+css+'</style></head><body><div class="bar"><button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button><span>iPhone: ถ้ากดแล้วไม่ขึ้น ให้กดปุ่มแชร์ของ Safari แล้วเลือก พิมพ์</span></div><div class="pg">'+h+'</div></body></html>';
+ var w=null;try{w=window.open(URL.createObjectURL(new Blob([d],{type:"text/html"})),"_blank")}catch(e){}
+ if(w){$("pst").textContent="เปิดหน้าสำหรับพิมพ์แล้ว กดปุ่ม \"พิมพ์ / บันทึกเป็น PDF\" ที่ด้านบนของหน้านั้น";return}
+ saveFile([d],"text/html","หนังสือราชการ_หน้าพิมพ์.html").then(function(m){$("pst").textContent="เปิดแท็บใหม่ไม่ได้ จึงบันทึกเป็นไฟล์ HTML แทน: "+m+" เปิดไฟล์นี้ในเบราว์เซอร์แล้วกดพิมพ์"})}
+$("pfb-open").onclick=openPrintPage;
+$("wrd").onclick=function(){guard(doWord)};
+function doWord(){var h=sheetHtml(true);if(!h){$("pst").textContent=NOTE;return}try{recordEdit()}catch(e){}$("pst").textContent="ตราครุฑไม่ติดไปกับไฟล์ Word ให้แทรกภาพเองในที่ว่างด้านบน";
+ var d='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>หนังสือราชการ – ระบบผู้ช่วยงานสารบรรณอัจฉริยะ (AI Government Document Assist)</title><style>@page Section1{size:21cm 29.7cm;margin:1.5cm 2cm 2cm 3cm}div.Section1{page:Section1}'+SHEETCSS+'</style></head><body><div class="Section1">'+h+'</div></body></html>';
+ var gn=$("pst").textContent;saveFile(["\ufeff",d],"application/msword","หนังสือราชการ_AI-Government-Document-Assist.doc").then(function(m){$("pst").textContent=gn+" "+m})}
+var AUD=null,MAP={},pend=null;
+var FHINT={"คำสั่ง":"บรรทัดแรก: คำสั่ง ตามด้วยชื่อส่วนราชการ แล้วบรรทัด ที่ (เลขที่/ปี พ.ศ.) และ เรื่อง จากนั้นเนื้อความ (อ้างเหตุและอำนาจ ข้อสั่ง วันใช้บังคับ) บรรทัด สั่ง ณ วันที่ ... แล้วชื่อในวงเล็บและตำแหน่ง","ประกาศ":"บรรทัดแรก: ประกาศ ตามด้วยชื่อส่วนราชการ แล้วบรรทัด เรื่อง จากนั้นเนื้อความ บรรทัด ประกาศ ณ วันที่ ... แล้วชื่อในวงเล็บและตำแหน่ง","หนังสือประทับตรา":"บรรทัด ที่ ... และ ถึง ... แล้วเนื้อความสั้นสำหรับเรื่องไม่สำคัญ ไม่ต้องมีคำขึ้นต้น คำลงท้าย ชื่อส่วนราชการ หรือวันที่ท้ายหนังสือ โปรแกรมจะเติมให้","รายงานการประชุม":"บรรทัด รายงานการประชุม ชื่อคณะ / ครั้งที่ ... / เมื่อ ... / ณ ... / ผู้มาประชุม (หนึ่งชื่อต่อบรรทัด) / ผู้ไม่มาประชุม / ผู้เข้าร่วมประชุม (ถ้ามี) / เริ่มประชุมเวลา ... / เนื้อความ (ประธานกล่าวเปิดประชุม วาระ มติ) / เลิกประชุมเวลา ... / ผู้จดรายงานการประชุม ชื่อ"};
+
+try{MAP=JSON.parse(sessionStorage.getItem("govdoc_map")||"{}")}catch(e){MAP={}}
+function maskOn(){return lsGet(KMASK)!=="0"}
+function tok(type,v){for(var k in MAP)if(MAP[k]===v)return k;var n=1;while(MAP["{{"+type+n+"}}"])n++;var k2="{{"+type+n+"}}";MAP[k2]=v;return k2}
+function maskIt(t){if(!maskOn())return t;
+ t=t.replace(/(^|[^0-9๐-๙])([0-9๐-๙][- ]?[0-9๐-๙]{4}[- ]?[0-9๐-๙]{5}[- ]?[0-9๐-๙]{2}[- ]?[0-9๐-๙])(?![0-9๐-๙])/g,function(m,p,v){return p+tok("ID",v)});
+ t=t.replace(/(^|[^0-9๐-๙])([0๐][- ]?[0-9๐-๙]{1,2}[- ]?[0-9๐-๙]{3,4}[- ]?[0-9๐-๙]{3,4})(?![0-9๐-๙])/g,function(m,p,v){return p+tok("TEL",v)});
+ t=t.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,function(m){return tok("MAIL",m)});
+ (lsGet(KMW)||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean).sort(function(a,b){return b.length-a.length}).forEach(function(w){t=t.split(w).join(tok("X",w))});
+ try{sessionStorage.setItem("govdoc_map",JSON.stringify(MAP))}catch(e){}
+ return t}
+function unmask(t){for(var k in MAP)t=t.split(k).join(MAP[k]);return t}
+function maskP(p){var q=maskIt(p);return /\{\{[A-Z]+\d+\}\}/.test(q)?q+"\n\n(หมายเหตุ: ข้อความรูปแบบ {{ID1}} เป็นรหัสแทนข้อมูลที่ปิดบังไว้ ให้คงไว้ตามเดิมทุกตัวอักษร ห้ามแก้ ห้ามแปล และห้ามตัดออก)":q}
+var LDC={a:null,b:null,r:null};
+function ldiff(a,b){if(LDC.r&&LDC.a===a&&LDC.b===b)return LDC.r.slice();
+ var A0=a.split("\n"),B0=b.split("\n"),p=0,q=0,o=[],i,j;
+ while(p<A0.length&&p<B0.length&&A0[p]===B0[p])p++;
+ while(q<A0.length-p&&q<B0.length-p&&A0[A0.length-1-q]===B0[B0.length-1-q])q++;
+ var A=A0.slice(p,A0.length-q),B=B0.slice(p,B0.length-q),n=A.length,m=B.length,D=[];
+ for(i=0;i<p;i++)o.push([0,A0[i]]);
+ if(n*m>1000000){for(i=0;i<n;i++)o.push([-1,A[i]]);for(j=0;j<m;j++)o.push([1,B[j]])}
+ else{for(i=0;i<=n;i++){D[i]=[];for(j=0;j<=m;j++)D[i][j]=0}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)D[i][j]=A[i]===B[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+  i=0;j=0;while(i<n&&j<m){if(A[i]===B[j]){o.push([0,A[i]]);i++;j++}else if(D[i+1][j]>=D[i][j+1]){o.push([-1,A[i]]);i++}else{o.push([1,B[j]]);j++}}
+  while(i<n)o.push([-1,A[i++]]);while(j<m)o.push([1,B[j++]])}
+ for(i=A0.length-q;i<A0.length;i++)o.push([0,A0[i]]);
+ LDC={a:a,b:b,r:o};return o.slice()}
+function lint(){var t=$("out").value,f=curForm||$("form").value,L=[];
+ if(!t.trim())return [["err","ยังไม่มีร่างหนังสือ"]];
+ var r=parse(t),isE=f==="หนังสือภายนอก",isM=f.indexOf("หนังสือภายใน")===0;
+ var ph=t.match(/\[[^\]\n]*\]/g)||[];
+ if(ph.length)L.push(["err","มีช่องที่ต้องกรอกหรือยืนยันค้าง "+ph.length+" จุด เช่น "+ph.slice(0,3).join(" ")]);
+ if(/\{\{[A-Z]+\d+\}\}/.test(t))L.push(["err","มีรหัสปิดบังข้อมูลค้าง ต้องแทนด้วยข้อมูลจริงก่อน"]);
+ if(isE||isM){
+  if(!r.sub)L.push(["err","ไม่พบบรรทัด \"เรื่อง\""]);
+  if(!r.to)L.push(["err","ไม่พบบรรทัด \"เรียน\""]);
+  if(!r.body.length)L.push(["err","ไม่พบเนื้อความ"]);else if(r.body.length<2)L.push(["warn","มีเนื้อความย่อหน้าเดียว ตรวจว่าครบภาคเหตุและภาคความประสงค์"]);
+  if(!r.tail.length)L.push(["err","ไม่พบชื่อและตำแหน่งผู้ลงนาม"]);
+  if(!r.no)L.push(["warn","ไม่พบเลขที่หนังสือ (ที่ ...)"]);
+  if(!r.org.length)L.push(["warn","ไม่พบส่วนราชการเจ้าของหนังสือ"]);
+  if(!r.date)L.push(["warn","ไม่พบวันที่"]);
+  else{if(!DATE.test(r.date))L.push(["warn","วันที่ควรเป็น เลขวัน ชื่อเดือนเต็ม และปี พ.ศ. เช่น 18 ธันวาคม 2569"]);
+   var ym=r.date.match(/([๐-๙\d]{4})\s*$/);if(ym){var y=parseInt(ym[1].replace(/[๐-๙]/g,function(c){return c.charCodeAt(0)-3664}),10);if(y<2400||y>2700)L.push(["warn","ปีในวันที่ควรเป็น พ.ศ."])}}
+ }
+ if(isE&&!r.close)L.push(["err","หนังสือภายนอกต้องมีคำลงท้าย"]);
+ if(isM&&r.close)L.push(["warn","บันทึกข้อความไม่ใช้คำลงท้าย"]);
+ if(f==="คำสั่ง"||f==="ประกาศ"){if(!/^เรื่อง\s/m.test(t))L.push(["err","ไม่พบบรรทัด \"เรื่อง\""]);if(!/(สั่ง|ประกาศ|ให้ไว้)\s*ณ\s*วันที่/.test(t))L.push(["err","ไม่พบบรรทัด \"สั่ง ณ วันที่\" หรือ \"ประกาศ ณ วันที่\""]);if(!/^[(\[]/m.test(t))L.push(["err","ไม่พบชื่อและตำแหน่งผู้ลงนาม"])}
+ if(f==="หนังสือประทับตรา"&&!/^ถึง\s/m.test(t))L.push(["err","ไม่พบบรรทัด \"ถึง\""]);
+ if(f==="รายงานการประชุม"){["ผู้มาประชุม","เริ่มประชุมเวลา","เลิกประชุมเวลา","ผู้จดรายงานการประชุม"].forEach(function(k){if(t.indexOf(k)<0)L.push(["warn","ไม่พบ \""+k+"\""])})}
+ 
+ var rf=(S.set.refs||"").trim();if(/มาตรา\s*[0-9๐-๙]+|ข้อ\s*[0-9๐-๙]+|ระเบียบ[^\n]{0,60}พ\.ศ\./.test(t))L.push(["warn",rf?"มีการอ้างเลขข้อ/มาตรา/ระเบียบ ตรวจกับแหล่งอ้างอิงที่ระบุ ("+rf.split("\n").length+" รายการ) ก่อนลงนาม":"มีการอ้างเลขข้อ/มาตรา/ระเบียบ แต่ไม่ได้ระบุแหล่งอ้างอิงที่หน่วยงานรับรอง ตรวจกับต้นฉบับก่อนลงนาม"]);
+ return L}
+function showLint(L){var P=$("lintp");P.textContent="";P.classList.remove("hide");if(!L.length){P.textContent="✓ ผ่านการตรวจเบื้องต้นด้วยกฎ (ไม่ได้รับรองความถูกต้องของเนื้อหา)";try{postBadge()}catch(e){}return}L.forEach(function(x){var d=document.createElement("div");d.className=x[0]==="err"?"li-e":"li-w";d.textContent=(x[0]==="err"?"✗ ต้องแก้: ":"! ควรตรวจ: ")+x[1];P.appendChild(d)})}
+function guard(go){var L=lint();showLint(L);if(L.some(function(x){return x[0]==="err"})){pend=go;$("lintgo").classList.remove("hide");return}$("lintgo").classList.add("hide");go()}
+$("lint-go").onclick=function(){$("lintgo").classList.add("hide");if(pend)pend()};
+$("lintb").onclick=function(){showLint(lint());$("lintgo").classList.add("hide")};
+$("diffb").onclick=function(){var P=$("diffp");P.textContent="";P.classList.remove("hide");var o=ldiff(lastDraft,$("out").value).filter(function(x){return x[0]!==0&&x[1].trim()});
+ if(!o.length){P.textContent="ยังไม่มีการแก้ไขจากร่างเดิม";return}
+ var c=document.createElement("p");c.className="mut";c.textContent="แก้ไข "+o.length+" บรรทัด (เทียบทีละบรรทัด)";P.appendChild(c);
+ o.forEach(function(x){var d=document.createElement("div");d.className=x[0]<0?"df-del":"df-add";d.textContent=(x[0]<0?"− ":"+ ")+x[1];P.appendChild(d)})};
+$("audb").onclick=function(){try{recordEdit()}catch(e){}var A=AUD||{form:curForm,subj:"",nr:[]},L=lint(),o=ldiff(lastDraft,$("out").value).filter(function(x){return x[0]!==0&&x[1].trim()});
+ var tx=["บันทึกการตรวจทานร่างหนังสือ","เวลาที่ส่งออก: "+new Date().toLocaleString("th-TH"),"แบบหนังสือ: "+(A.form||curForm),"เรื่อง: "+(A.subj||""),"สถานะเอกสาร (ผู้ใช้กำหนด): "+$("docst").value,"รายการตรวจก่อนลงนาม: "+chkTxt(),"",$("used").textContent||"","","การเปลี่ยนแปลงจากร่างของ AI ("+o.length+" บรรทัด):"].concat(o.length?o.map(function(x){return (x[0]<0?"− ":"+ ")+x[1]}):["(ไม่มีการแก้ไข)"],["","ผลตรวจอัตโนมัติ:"],L.length?L.map(function(x){return (x[0]==="err"?"[ต้องแก้] ":"[ควรตรวจ] ")+x[1]}):["ผ่านการตรวจเบื้องต้น"],["","แนวปฏิบัติใหม่ที่บันทึกจากการแก้ครั้งนี้:"],A.nr.length?A.nr:["(ไม่มี)"],["","หมายเหตุ: ร่างนี้ต้องได้รับการตรวจสอบโดยเจ้าหน้าที่ก่อนนำไปใช้"]).join("\n");
+ saveFile(["\ufeff",tx],"text/plain","บันทึกการตรวจทาน_AI-Government-Document-Assist.txt").then(function(m){$("pst").textContent=m})};
+var lastPrev="",garV=0;
+function fitPaper(measureHeader){var w=$("pw").clientWidth,k=w/793.7,P=$("paper");P.style.transform="scale("+k+")";$("pw").style.height=(P.offsetHeight*k)+"px";if(measureHeader){var h=document.querySelector("header.top");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight+16)+"px")}}
+var _prevT=null;function renderPrev(){clearTimeout(_prevT);_prevT=setTimeout(renderPrevNow,120)}function renderPrevNow(){var t=$("out").value,f=curForm||$("form").value,key=f+"|"+t+"|"+garV;if(key===lastPrev)return;lastPrev=key;
+ var P=$("paper"),b=$("badge");
+ if(!t.trim()){P.innerHTML='<p class="empty">ร่างจะแสดงเป็นหน้ากระดาษ A4 ที่นี่</p>';b.className="badge";b.textContent="ยังไม่มีร่าง";$("prev-s").textContent="";fitPaper();return}
+ var h=sheetHtml(false);
+ P.innerHTML=h?h.replace(/\[[^\]<]*\]/g,'<mark class="ph">$&</mark>'):'<p class="empty">'+esc(NOTE)+'</p>';
+ var L=lint(),e=L.filter(function(x){return x[0]==="err"}).length,w=L.length-e;
+ b.className="badge "+(e?"bad":w?"warn":"ok");b.textContent=e?"ต้องแก้ "+e+(w?" · ควรตรวจ "+w:""):w?"ควรตรวจ "+w+" ข้อ":"ผ่านการตรวจเบื้องต้น";
+ $("prt").classList.toggle("lock",e>0);$("wrd").classList.toggle("lock",e>0);
+ $("prev-s").textContent=f;fitPaper()}
+['out','subj','to','ref','goal'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',function(){if(!document.hidden)renderPrev()})});if($('form'))$('form').addEventListener('change',function(){renderPrevNow()});document.addEventListener("visibilitychange",function(){if(!document.hidden)renderPrevNow()});var _fitT=null;window.addEventListener("resize",function(){clearTimeout(_fitT);_fitT=setTimeout(function(){fitPaper(true)},150)});setTimeout(function(){fitPaper(true)},50);
+function setSecret(k,v){delete MEMSEC[k];try{localStorage.removeItem(k)}catch(e){}if(!v)return;if($("s-rem").checked)lsSet(k,v);else MEMSEC[k]=v}
+function okUrl(u){try{var x=new URL(u);return (x.protocol==="https:"||(x.protocol==="http:"&&(x.hostname==="localhost"||x.hostname==="127.0.0.1")))&&!x.username&&!x.password}catch(e){return false}}
+function refTxt(){var r=(S.set.refs||"").split("\n").map(function(x){return x.trim().slice(0,300)}).filter(Boolean).slice(0,20);return r.length?"แหล่งอ้างอิงที่หน่วยงานรับรอง (อ้างชื่อแหล่งได้เฉพาะรายการนี้ และห้ามอ้างเลขข้อหรือมาตราที่ไม่ปรากฏในข้อมูลที่ให้ไว้):\n"+r.join("\n"):"ไม่มีแหล่งอ้างอิงที่หน่วยงานรับรอง: ห้ามอ้างเลขข้อ เลขมาตรา หรือชื่อระเบียบ และห้ามกล่าวว่าได้ตรวจระเบียบฉบับปัจจุบัน ให้ใช้ [ระบุอ้างอิง] แทน"}
+function chkTxt(){return [].map.call(document.querySelectorAll(".ckb"),function(c,i){return (c.checked?"✓ ":"✗ ")+(i+1)+") "+c.parentNode.textContent.trim()}).join("; ")}
+$("s-wipe").onclick=function(){MEMSEC={};[KK,KG,KCC].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});$("s-key").value="";$("s-gkey").value="";$("s-ccode").value="";$("s-wipe").textContent="ลบแล้ว";setTimeout(function(){$("s-wipe").textContent="ลบ API key และรหัสทั้งหมดออกจากโปรแกรม"},1800);hint()};
+$("form").onchange=function(){curForm=$("form").value;lastPrev=""};
+var lastDS="",restored=false;
+function tfetch(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort()},90000);o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
+var PRE=[["ขอความอนุเคราะห์วิทยากร","หนังสือภายนอก","ขอความอนุเคราะห์วิทยากร","ขอเชิญ [ชื่อวิทยากร] เป็นวิทยากรหัวข้อ [หัวข้อ] วันที่ [วัน เดือน ปี] เวลา [เวลา] ณ [สถานที่] ค่าใช้จ่ายตามระเบียบ [ระบุ]"],["ขออนุมัติจัดประชุม","หนังสือภายใน (บันทึกข้อความ)","ขออนุมัติจัดประชุม [ชื่อการประชุม]","ขออนุมัติจัดประชุม [ชื่อการประชุม] วันที่ [วัน เดือน ปี] เวลา [เวลา] ณ [สถานที่] ผู้เข้าร่วมประมาณ [จำนวน] คน วัตถุประสงค์ [ระบุ]"],["เชิญประชุม","หนังสือภายนอก","เชิญประชุม [ชื่อการประชุม]","ขอเชิญเข้าร่วมประชุม [ชื่อการประชุม] วันที่ [วัน เดือน ปี] เวลา [เวลา] ณ [สถานที่] วาระ [ระบุ]"],["ขออนุมัติเดินทางไปราชการ","หนังสือภายใน (บันทึกข้อความ)","ขออนุมัติเดินทางไปราชการ","ขออนุมัติเดินทางไปราชการเพื่อ [วัตถุประสงค์] ณ [สถานที่] ระหว่างวันที่ [วัน เดือน ปี] ผู้เดินทาง [ชื่อ/ตำแหน่ง] ค่าใช้จ่ายจาก [ระบุ]"],["รายงานผลการดำเนินงาน","หนังสือภายใน (บันทึกข้อความ)","รายงานผลการดำเนินงาน [ชื่อโครงการ/งาน]","รายงานผลการดำเนินงาน [ชื่อโครงการ/งาน] ระหว่าง [ช่วงเวลา] ผลที่ได้ [ระบุ] ปัญหาอุปสรรค [ระบุ] ข้อเสนอแนะ [ระบุ]"],["ขออนุมัติจัดซื้อ","หนังสือภายใน (บันทึกข้อความ)","ขออนุมัติจัดซื้อ [รายการ]","ขออนุมัติจัดซื้อ [รายการ] จำนวน [จำนวน] วงเงิน [จำนวนเงิน] บาท เพื่อ [วัตถุประสงค์] ตามระเบียบ [ระบุ] โดยวิธี [ระบุ]"]];
+$("pre").textContent="";PRE.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q[0];b.onclick=function(){$("form").value=q[1];curForm=q[1];if(!$("subj").value.trim())$("subj").value=q[2];if(!$("goal").value.trim())$("goal").value=q[3];$("gst").textContent="เติมตัวอย่างแล้ว แก้ข้อความใน [ ] ให้ตรงกับงานจริง (ช่องที่มีข้อความอยู่แล้วไม่ถูกเขียนทับ)"};$("pre").appendChild(b)});
+function dstore(){return lsGet(KDK)==="1"?localStorage:sessionStorage}
+function draftSave(){try{var d={f:$("form").value,cf:curForm,s:$("subj").value,t:$("to").value,r:$("ref").value,g:$("goal").value,o:$("out").value,l:lastDraft,u:$("used").textContent,st:$("docst").value},j=JSON.stringify(d);if(j===lastDS)return;lastDS=j;sessionStorage.removeItem(KD);try{localStorage.removeItem(KD)}catch(e){}if(!d.o&&!d.g&&!d.s)return;dstore().setItem(KD,j)}catch(e){}}
+function draftLoad(){try{var j=sessionStorage.getItem(KD)||localStorage.getItem(KD);if(!j)return;var d=JSON.parse(j);if(!d.o&&!d.g&&!d.s)return;
+ if(FORMS.indexOf(d.f)>=0)$("form").value=d.f;curForm=FORMS.indexOf(d.cf)>=0?d.cf:$("form").value;$("subj").value=d.s||"";$("to").value=d.t||"";$("ref").value=d.r||"";$("goal").value=d.g||"";
+ if(d.o){$("out").value=d.o;lastDraft=d.l||d.o;$("used").textContent=d.u||"";$("outc").classList.remove("hide")}
+ if(d.st)$("docst").value=d.st;restored=true;lastPrev=""}catch(e){}}
+$("newdoc").onclick=function(){var b=$("newdoc");if(!b.dataset.s){b.dataset.s=1;b.textContent="ยืนยันล้างร่างทั้งหมด?";setTimeout(function(){delete b.dataset.s;b.textContent="เริ่มเอกสารใหม่"},4000);return}
+ delete b.dataset.s;b.textContent="เริ่มเอกสารใหม่";["subj","to","ref","goal","out","mpaste","mprompt"].forEach(function(i){$(i).value=""});lastDraft="";recSeen={};recDoc=0;recKey="";AUD=null;MAP={};
+ try{sessionStorage.removeItem("govdoc_map");sessionStorage.removeItem(KD);localStorage.removeItem(KD)}catch(e){}
+ ["outc","manc","rulec","lintp","diffp","lintgo"].forEach(function(i){$(i).classList.add("hide")});[].forEach.call(document.querySelectorAll(".ckb"),function(c){c.checked=false});$("docst").value="ร่างใหม่";$("gst").textContent="เริ่มเอกสารใหม่แล้ว";lastPrev="";lastDS=""};
+draftLoad();setTimeout(function(){if(restored)$("gst").textContent="กู้คืนร่างที่ค้างไว้แล้ว (กด \"เริ่มเอกสารใหม่\" เพื่อล้าง)"},80);
+var _dsT=null;function queueDraftSave(){clearTimeout(_dsT);_dsT=setTimeout(draftSave,800)};['out','subj','to','ref','goal'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',queueDraftSave)});document.addEventListener('visibilitychange',function(){if(document.hidden)draftSave()});window.addEventListener('beforeunload',draftSave);;document.addEventListener("visibilitychange",draftSave);
+$("pfull").onclick=function(){var f=$("prevc").classList.toggle("full");$("pfull").textContent=f?"ย่อ":"ขยาย";setTimeout(fitPaper,60)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("prevc").classList.contains("full"))$("pfull").onclick()});
+if(!(navigator.clipboard&&navigator.clipboard.readText))$("mclip").classList.add("hide");
+(function(){var h=document.querySelector("header.top");window.addEventListener("scroll",function(){var y=window.scrollY,m=h.classList.contains("mini");if(!m&&y>90){h.classList.add("mini");fitPaper(true)}else if(m&&y<8){h.classList.remove("mini");fitPaper(true)}},{passive:true})})();
+var DEF=null;
+(function(){var st=$("pwa-st"),ok=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
+if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone){st.textContent="กำลังใช้งานในโหมดแอป";return}
+if(!ok){st.textContent="ตอนนี้เปิดเป็นไฟล์ในเครื่อง ติดตั้งแอปได้เมื่อเปิดผ่านที่อยู่ https:// (หรือ localhost) โดยวาง index.html, sw.js, manifest.json และไฟล์ไอคอนไว้ที่เดียวกัน";return}
+st.textContent="พร้อมติดตั้ง (iPhone/iPad ใช้ปุ่มแชร์ → เพิ่มลงในหน้าจอโฮม)";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(function(){st.textContent+=" · ใช้ออฟไลน์ได้หลังเปิดครั้งแรก"},function(){st.textContent+=" · ไม่พบไฟล์ sw.js ข้างไฟล์นี้ จึงยังไม่รองรับออฟไลน์"});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEF=e;$("instb").classList.remove("hide")});
+window.addEventListener("appinstalled",function(){$("instb").classList.add("hide");st.textContent="ติดตั้งแล้ว"})})();
+$("instb").onclick=async function(){if(!DEF)return;DEF.prompt();try{await DEF.userChoice}catch(e){}DEF=null;$("instb").classList.add("hide")};
+$("s-gar").onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var h=Math.min(300,im.height),w=Math.round(im.width*h/im.height),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);var _img=c.toDataURL("image/png"),_q=quotaInfo(_img.length,KGR);garV++;$("gar-st").textContent=(lsSet(KGR,_img)?"บันทึกภาพตราแล้ว ("+Math.round(_img.length/1024)+" KB, ข้อมูลรวม "+_q.kb+" KB ~"+_q.pct+"% ของโควตาโดยประมาณ)"+quotaWarn(_q):"บันทึกภาพไม่ได้ (พื้นที่เก็บข้อมูลเต็ม, ภาพ "+Math.round(_img.length/1024)+" KB)")};im.src=fr.result};fr.readAsDataURL(f)};
+$("gar-x").onclick=function(){try{localStorage.removeItem(KGR)}catch(e){}garV++;$("gar-st").textContent="ลบภาพตราแล้ว"};
+$("exp").onclick=async function(){
+ var data=JSON.stringify(S,null,2);
+ var sp=saveFile([data],"application/json","govdoc-rules.json"),cp="";
+ try{await navigator.clipboard.writeText(data);cp=" และคัดลอก JSON ไว้ในคลิปบอร์ดด้วย วางเก็บในแอปโน้ตได้"}catch(e){}
+ $("mst").textContent=(await sp)+cp
+};
+$("imp").onclick=function(){$("file").click()};
+$("file").onchange=async function(e){
+ var f=e.target.files[0];if(!f)return;
+ if(f.size>1000000){$("mst").textContent="ไฟล์ใหญ่เกินไป (เกิน 1 MB)";e.target.value="";return}
+ try{var j=JSON.parse(await f.text());if(!Array.isArray(j.rules))throw 0;
+  var ids={};S.rules.forEach(function(r){ids[r.id]=1});var n=0,sk=0,MAXR=300;
+  j.rules.slice(0,MAXR).forEach(function(r){if(!r||typeof r.text!=="string"||!r.text.trim()||r.text.length>500||S.rules.length>=MAXR){sk++;return}
+   var id=String(r.id||"").replace(/[^\w-]/g,"").slice(0,40);if(!id||ids[id])id="i"+Date.now().toString(36)+n+Math.random().toString(36).slice(2,6);ids[id]=1;
+   S.rules.push({id:id,text:r.text.trim(),why:typeof r.why==="string"?r.why.slice(0,500):"",scope:r.scope==="org"?"org":"user",form:(r.form==="*"||FORMS.indexOf(r.form)>=0)?r.form:"*",on:r.on!==false,pin:!!r.pin,used:Math.min(r.used|0,100000),ts:+r.ts||Date.now()});n++});
+  if(j.set&&typeof j.set==="object"){["org","addr","code","sign","note","owner","tel","fax","mail","contact","refs"].forEach(function(k){if(typeof j.set[k]==="string"&&!S.set[k])S.set[k]=j.set[k].slice(0,k==="refs"||k==="note"?2000:300)})}
+  save();fillSet();renderRules();$("mst").textContent="นำเข้า "+n+" ข้อ"+(sk?" (ข้าม "+sk+" ข้อที่ไม่ผ่านการตรวจ)":"")
+ }catch(x){$("mst").textContent="ไฟล์ไม่ถูกต้อง"}
+ e.target.value=""
+};
+/* ===== 3 ชั้น: L1 ล็อก > L2 คู่มือ PDF > L3 กฎหน่วยงาน | Fail-closed / Warn-on-conflict ===== */
+var L1_FORBID=[{re:/ไม่ต้อง.*(ลงนาม|ลงชื่อ)/,why:"ชั้นที่ 1 กำหนดให้มีผู้ลงนาม"},{re:/ไม่ใส่.*ตราครุฑ.*(ภายนอก|คำสั่ง|ประกาศ)/,why:"ชั้นที่ 1 กำหนดตราครุฑตามแบบหนังสือ"},{re:/ไม่ต้อง.*วันที่/,why:"ชั้นที่ 1 กำหนดให้มีวันที่"},{re:/ใช้.*(ครับ|ค่ะ|นะคะ).*หนังสือราชการ/,why:"ชั้นที่ 1 ใช้ภาษาราชการ ไม่ใช้ภาษาพูด"},{re:/ไม่ต้อง.*(เรื่อง|เรียน)/,why:"ชั้นที่ 1 กำหนดองค์ประกอบเรื่อง/เรียน"}];
+function l1CheckText(txt){var h=[];L1_FORBID.forEach(function(r){if(r.re.test(txt||""))h.push(r.why)});return h}
+function l2Chunks(){return (S.manual&&S.manual.chunks)||[]}
+function l2mode(){return (S.manual&&S.manual.mode)||"relevant"}
+function l2Relevant(ctx,form){var cs=l2Chunks();if(!cs.length)return[];
+var clean=String(ctx||"")+" "+String(form||"");var grams=[],seenG={};
+for(var i=0;i+4<=clean.length;i++){var g=clean.slice(i,i+4);if(!seenG[g]){seenG[g]=1;grams.push(g)}}
+var sc=cs.map(function(c){var n=0,txt=String(c.text||"");grams.forEach(function(g){if(txt.indexOf(g)>=0)n++});return{n:n,c:c}});
+sc.sort(function(x,y){return y.n-x.n});
+var out=sc.filter(function(x){return x.n>=2}).slice(0,3).map(function(x){return x.c});
+return l2mode()==="force"?(out.length?out:cs.slice(0,2)):out}
+function preflight(form,ctx,rs){var rel=l2Relevant(ctx,form),ck=[],block=[];
+ (rs||[]).forEach(function(r){l1CheckText(r.text).forEach(function(w){block.push("กฎชั้นที่ 3 ขัดชั้นที่ 1 — "+esc(w)+" — ["+esc(String(r.text).slice(0,60))+"]")})});
+ ck.push("คำต้องห้าม: ห้ามแต่งข้อเท็จจริง/เลขมาตรา/เลขที่หนังสือ — ใช้ [ ] แทน");
+ ck.push("รูปแบบลงท้าย: ตามแบบ "+form+" ตามชั้นที่ 1");
+ ck.push("ตำแหน่งผู้ลงนาม: ชื่อ (วงเล็บ) + ตำแหน่งครบ");
+ if(rel.length)ck.push("อ้างอิงชั้นที่ 2: "+rel.map(function(c){return esc(c.title||"")}).join(" · "));else ck.push("ชั้นที่ 2: ไม่มีคู่มือ PDF หรือไม่มีส่วนที่ตรงกับเรื่องนี้");
+ var P=$("preflight");if(P){P.classList.remove("hide");P.innerHTML="<p class='mut'><b>Pre-flight Check</b> — ชั้นที่ 1 ล็อก · ชั้นที่ 2 "+((S.manual&&S.manual.name)?"คู่มือ: "+esc(S.manual.name):"ยังไม่มี PDF")+" · ชั้นที่ 3 กฎหน่วยงาน</p><ul>"+ck.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+ if(l2mode()==="force"&&!l2Chunks().length)ck.push("⚠️ โหมดบังคับอ้างอิง: ยังไม่มีคู่มือ PDF — โปรแกรมจะร่างต่อด้วยชั้นที่ 1 + ชั้นที่ 3 และเตือนให้ตรวจกับคู่มือฉบับเต็ม");
+ return{rel:rel,block:block}}
+function postBadge(extra){var P=$("postbadge");if(!P)return;P.classList.remove("hide");var l1=l1CheckText($("out").value),l2=(S.manual&&S.manual.name)?"ชั้นที่ 2 (คู่มือ "+esc(S.manual.name)+")":"ชั้นที่ 2 (ยังไม่มีคู่มือ PDF)";P.innerHTML="<p class='mut'>✅ ผ่านการตรวจเบื้องต้น — อ้างอิง: ชั้นที่ 1 (ระเบียบสำนักนายกฯ ว่าด้วยงานสารบรรณ) · "+l2+" · ชั้นที่ 3 (กฎหน่วยงานที่ถูกส่ง)"+(extra?extra:"")+"</p><p class='mut'>"+(l1.length?"⛔ พบข้อขัดแย้งกับชั้นที่ 1: "+l1.map(esc).join(" · "):"⚠️ ไม่พบข้อขัดแย้งกับชั้นที่ 1")+" · ขัดกับชั้นที่ 2 ให้ตรวจข้อความในคู่มือที่เกี่ยวข้องก่อนลงนาม</p>"}
+function pdfExtract(buf){
+try{
+var raw=new Uint8Array(buf),s="",i=0;
+for(i=0;i<raw.length;i+=8192)s+=String.fromCharCode.apply(null,raw.subarray(i,Math.min(i+8192,raw.length)));
+var out=[],pos=0,BS=String.fromCharCode(92);
+while(true){
+var o1=s.indexOf("(",pos);
+if(o1<0)break;
+var o2=o1+1,depth=1,txt="";
+while(o2<s.length&&depth>0){
+var ch=s[o2];
+if(ch===BS){
+if(o2+1<s.length){var nx=s[o2+1];
+if(nx>="0"&&nx<="7"){var oct="",k=0;
+while(k<3&&o2+1+k<s.length&&s[o2+1+k]>="0"&&s[o2+1+k]<="7"){oct+=s[o2+1+k];k++;}
+txt+=String.fromCharCode(parseInt(oct,8));o2+=1+k;continue;}
+txt+=nx;o2+=2;continue;}}
+if(ch==="(")depth++;
+else if(ch===")")depth--;
+if(depth>0)txt+=ch;
+o2++;
+}
+if(depth===0&&txt)out.push(txt);
+pos=o2;
+}
+var parts=out.join(" ").split(" "),clean=[];
+for(var q=0;q<parts.length;q++){if(parts[q])clean.push(parts[q]);}
+return clean.join(" ");
+}catch(e){return "";}
+}
+function thaiShare(txt){if(!txt)return 0;var th=0,letters=0;for(var i=0;i<txt.length;i++){var cc=txt.charCodeAt(i);if(cc>=3584&&cc<=3711){th++;letters++}else if((cc>=65&&cc<=90)||(cc>=97&&cc<=122))letters++}return letters?th/letters:0}
+var l2SumOpen=false;
+function l2Summary(){var box=$("l2sumbox"),btn=$("l2sumtoggle");if(!box||!btn)return;
+btn.textContent=l2SumOpen?"คู่มือแบบย่อสั้น ▾ ปิด":"คู่มือแบบย่อสั้น ▸ เปิด";btn.setAttribute("aria-expanded",l2SumOpen?"true":"false");
+box.classList.toggle("hide",!l2SumOpen);if(!l2SumOpen)return;
+var M=S.manual;if(!M||!M.name){box.textContent="ยังไม่มีคู่มือ PDF — กด อัปโหลด / แทนที่ PDF ก่อน แล้วส่วนย่อสั้นจะแสดงที่นี่";return}
+var cs=M.chunks||[];if(!cs.length){box.textContent="คู่มือ: "+M.name+"\nอ่านข้อความจากไฟล์นี้ไม่ได้ (อาจเป็นไฟล์สแกน ต้อง OCR ก่อน) จึงยังทำแบบย่อสั้นไม่ได้";return}
+var lines=["คู่มือ: "+M.name+" · ย่อจาก "+cs.length+" ส่วน (แสดงสูงสุด 8 ส่วนแรก ส่วนละไม่เกิน 140 ตัวอักษร)"];
+cs.slice(0,8).forEach(function(c,i){var tx=String(c.text||"").split(" ").filter(function(w){return w}).join(" ");lines.push((i+1)+". "+(c.title||("ส่วนที่ "+(i+1)))+": "+tx.slice(0,140)+(tx.length>140?"…":""))});
+if(cs.length>8)lines.push("… และอีก "+(cs.length-8)+" ส่วน (ดูเต็มได้ที่ ดูตัวอย่างข้อความที่อ่านได้)");
+box.textContent=lines.join("\n\n")}
+function l2Meta(){var el=$("l2meta");if(!el)return;var M=S.manual;if(!M||!M.name){el.textContent="ยังไม่มีคู่มือ PDF";l2Summary();return}var ocr=M.ocr||"unknown";el.textContent="ไฟล์: "+M.name+" · อัปเดต: "+(M.updated||"-")+" · สถานะ OCR: "+(ocr==="ok"?"✅ พร้อมใช้งาน":ocr==="scan"?"⚠️ ไฟล์สแกนต้อง OCR":"❌ อ่านไม่ได้")+" · chunk: "+(M.chunks||[]).length+" ส่วน";l2Summary()}function l2ShowChunks(cs,head){var b=$("l2prevbox");if(!b)return;b.classList.remove("hide");b.textContent=(head||"ข้อความในคู่มือที่เกี่ยวข้อง:")+"\n"+(cs||[]).map(function(c){return c.title+": "+c.text}).join("\n\n")}
+$("l1view").onclick=function(){var d=$("l1dlg");if(d.showModal)d.showModal();else d.setAttribute("open","")};
+$("l1close").onclick=function(){var d=$("l1dlg");if(d.close)d.close();else d.removeAttribute("open")};
+$("l2up").onclick=function(){$("l2file").click()};
+$("l2sumtoggle").onclick=function(){l2SumOpen=!l2SumOpen;l2Summary()};
+$("l2file").onchange=async function(e){var f=e.target.files[0];if(!f)return;if(f.size>20971520){$("l2warn").textContent="⚠️ ไฟล์ PDF ใหญ่เกิน 20 MB ("+Math.round(f.size/1048576)+" MB) โปรแกรมจะไม่พยายามอ่านเพื่อกันค้าง กรุณาแยกเฉพาะบทที่เกี่ยวข้องหรือบีบอัดไฟล์ก่อน";e.target.value="";return}var buf=await f.arrayBuffer();var txt=pdfExtract(buf);var ocr=(txt.length>200&&thaiShare(txt)>0.05)?"ok":(txt.length>20?"scan":"bad");var chunks=[],parts=txt?txt.match(/[^.。\n]{1,1200}[.。]?/g)||[txt]:[];parts.slice(0,40).forEach(function(p,i){chunks.push({title:"ส่วนที่ "+(i+1),text:p.trim()})});S.manual={name:f.name,updated:new Date().toLocaleDateString("th-TH"),ocr:ocr,mode:$("l2mode").value,chunks:chunks,text:txt.slice(0,20000)};var _q=save();l2Meta();$("l2warn").textContent=(ocr==="ok"?"บันทึกคู่มือแล้ว พร้อมใช้งาน":ocr==="scan"?"⚠️ ข้อความที่อ่านได้มีน้อย ไฟล์นี้อาจเป็นไฟล์สแกน ต้อง OCR ก่อน (ลองใช้แอปสแกน/OCR แล้วอัปโหลดใหม่)":"❌ อ่านข้อความจาก PDF นี้ไม่ได้ ลองส่งออก PDF แบบมีข้อความ (ไม่สแกนเป็นรูป) แล้วอัปโหลดใหม่")+" · ขนาดข้อมูลรวม "+_q.kb+" KB (~"+_q.pct+"% ของโควตาโดยประมาณ)"+quotaWarn(_q);e.target.value=""};
+$("l2mode").onchange=function(){if(S.manual){S.manual.mode=$("l2mode").value;save();l2Meta()}};
+$("l2prev").onclick=function(){if(!S.manual||!S.manual.chunks||!S.manual.chunks.length){$("l2warn").textContent="ยังไม่มีคู่มือ PDF ให้ดูตัวอย่าง";return}l2ShowChunks(S.manual.chunks.slice(0,3),"ตัวอย่างข้อความที่อ่านได้ (chunk แรก):")};
+$("l2clear").onclick=function(){S.manual=null;save();l2Meta();$("l2warn").textContent="ลบคู่มือ PDF แล้ว";var b=$("l2prevbox");if(b)b.classList.add("hide")};
+$("r2l2").onclick=function(){var v=$("r2text").value.trim();if(!v){$("r2warn").textContent="พิมพ์กฎก่อน แล้วกดปุ่มนี้เพื่อดูข้อความในคู่มือที่เกี่ยวข้อง";$("r2warn").classList.remove("hide");return}var rel=l2Relevant(v,$("r2form").value||"");if(!rel.length){$("r2warn").textContent="ไม่พบข้อความในคู่มือที่เกี่ยวข้องกับกฎนี้";$("r2warn").classList.remove("hide");return}l2ShowChunks(rel,"ข้อความในคู่มือที่เกี่ยวข้องกับกฎนี้:");$("r2warn").textContent="ดูข้อความคู่มือด้านบน ตรวจก่อนบันทึก — ถ้ากฎขัดคู่มือ ให้ยึดคู่มือหรือแก้กฎ";$("r2warn").classList.remove("hide")};
+$("r2text").addEventListener("input",function(){var h=l1CheckText($("r2text").value),w=$("r2warn");if(!w)return;if(h.length){w.textContent="⛔ ขัดชั้นที่ 1 — บล็อก: "+h.join(" · ")+" (จะไม่บันทึกกฎนี้)";w.classList.remove("hide")}else if($("r2text").value){w.textContent="✓ ไม่ขัดชั้นที่ 1 (ตรวจแบบ rule-based ทันที) — ถ้าขัดชั้นที่ 2 จะแจ้งเป็นทางเลือกอ้างอิงตามคู่มือ";w.classList.remove("hide")}else w.classList.add("hide")});
+
+load();fillSet();l2Meta();
+function onb(){$("onb").classList.toggle("hide",!!(lsGet("govdoc_hide")||S.set.org||lsGet(KMODE)))}
+$("onbx").onclick=function(){lsSet("govdoc_hide","1");onb()};
+$("s-mode").onchange=showMode;$("s-ai").onchange=showMode;$("s-prov").onchange=showMode;showMode();updAI();hint();onb();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
