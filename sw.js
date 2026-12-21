@@ -1,4 +1,4 @@
-const CACHE_NAME = "govdoc-pwa-v2";
+const CACHE_NAME = "govdoc-pwa-v9";
 const CORE_ASSETS = [
   "./",
   "./index.html",
